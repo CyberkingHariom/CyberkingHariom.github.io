@@ -7,7 +7,7 @@ interface ServiceItem {
   code: string;
   title: string;
   icon: string;
-  color: string;
+  accent: 'saffron' | 'green' | 'white';
   short: string;
   tags: string[];
   link: string;
@@ -19,7 +19,7 @@ const SERVICES: ServiceItem[] = [
     code: 'SVC-ANDROID',
     title: 'ANDROID APP DEVELOPMENT',
     icon: '📱',
-    color: '#00F5FF',
+    accent: 'saffron',
     short: 'Custom, defense-grade Android application development with secure architecture, OWASP Mobile Top 10 compliance, and authorized consent-based remote device management.',
     tags: ['Custom Android App', 'UI/UX Architecture', 'App Security Testing', 'Enterprise MDM'],
     link: '/services/android-app-development',
@@ -29,7 +29,7 @@ const SERVICES: ServiceItem[] = [
     code: 'SVC-CDR',
     title: 'CDR ANALYSIS & RECON',
     icon: '📊',
-    color: '#FF9933',
+    accent: 'white',
     short: 'Comprehensive Call Detail Record triangulation, movement sequence reconstruction, and cross-suspect calling network correlation for official case diaries.',
     tags: ['Tower Triangulation', 'Frequency Analysis', 'Common Number Extraction', 'Section 65B Admissible'],
     link: '/services/cdr-analysis',
@@ -39,7 +39,7 @@ const SERVICES: ServiceItem[] = [
     code: 'SVC-IPDR',
     title: 'IPDR SESSION CORRELATION',
     icon: '🌐',
-    color: '#00FF41',
+    accent: 'green',
     short: 'Internet Protocol Detail Record timeline analysis. Correlates public NAT IP mappings, ports, and ISP timestamps to identify cyber fraud syndicates.',
     tags: ['NAT Translation Mapping', 'Port Attribution', 'Timeline Reconstruction', 'Telecom Normalization'],
     link: '/services/ipdr-analysis',
@@ -49,7 +49,7 @@ const SERVICES: ServiceItem[] = [
     code: 'SVC-OSINT',
     title: 'OSINT & DIGITAL INTELLIGENCE',
     icon: '🔍',
-    color: '#00F5FF',
+    accent: 'saffron',
     short: 'Open-source intelligence investigations across public domain infrastructure, DNS records, public social footprints, and breach data cross-referencing.',
     tags: ['Domain Intel', 'IP & ASN Recon', 'Username Discovery', 'Entity Graphs'],
     link: '/services/osint-intelligence',
@@ -59,7 +59,7 @@ const SERVICES: ServiceItem[] = [
     code: 'SVC-CYBERCELL',
     title: 'CYBER CELL SUPPORT',
     icon: '🛡️',
-    color: '#FF6B35',
+    accent: 'white',
     short: 'Technical investigation assistance for state Cyber Cells and law enforcement officers. FIR technical breakdowns, evidence preservation, and Section 65B reports.',
     tags: ['FIR Technical Review', 'Evidence Preservation', 'Fraud Ring Profiling', 'Case Dossier Prep'],
     link: '/services/cyber-cell-support',
@@ -69,7 +69,7 @@ const SERVICES: ServiceItem[] = [
     code: 'SVC-INDIA',
     title: 'INDIA CYBER INTELLIGENCE',
     icon: '🇮🇳',
-    color: '#00FF41',
+    accent: 'green',
     short: 'National cyber awareness, threat intelligence feeds, fraud prevention research, and defensive security education inspired by Indian sovereign defense doctrine.',
     tags: ['National Threat Intel', 'UPI Fraud Countermeasures', 'Security Education', 'Sovereignty Creed'],
     link: '/services/india-cyber-intelligence',
@@ -78,91 +78,90 @@ const SERVICES: ServiceItem[] = [
 
 export default function ServicesSection() {
   return (
-    <section id="services" className="relative py-24 px-4 sm:px-6 lg:px-8 z-10 bg-[#03070E]/80">
+    <section id="services" className="relative py-32 px-6 sm:px-8 lg:px-12 z-10 bg-[#04070D]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="font-mono text-xs tracking-[0.25em] text-[#00F5FF]/60 mb-2 uppercase">
+        <div className="text-center mb-20 space-y-4">
+          <div className="font-mono text-xs tracking-[0.3em] text-[#00FF41] uppercase font-bold">
             // 02 — SPECIALIZED CAPABILITIES & SERVICES
           </div>
-          <h2 className="font-orbitron font-black text-3xl sm:text-5xl text-white tracking-wider mb-4">
-            MISSION <span className="text-[#00F5FF]">SERVICES</span>
+          <h2 className="font-orbitron font-black text-3xl sm:text-5xl text-white tracking-wider">
+            MISSION <span className="text-[#00FF41]">SERVICES</span>
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[#8B949E] max-w-2xl mx-auto leading-relaxed">
+          <p className="font-sans text-sm sm:text-base text-[#94A3B8] max-w-2xl mx-auto leading-relaxed pt-2">
             High-precision cybersecurity, mobile engineering, and forensic casework services built on integrity, lawful procedures, and authentic Indian innovation.
           </p>
         </div>
 
         {/* ══════════ CDR & IPDR ACTION DUAL BANNER ══════════ */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           {/* CDR Tool Banner Card */}
-          <div className="hud rounded-xl p-6 border-l-4 border-l-[#00F5FF] flex flex-col sm:flex-row items-center justify-between gap-6 bg-[#040912]">
-            <div className="flex items-center gap-4">
-              <span className="text-3xl p-3 rounded-lg bg-[#00F5FF]/10 border border-[#00F5FF]/20">📊</span>
+          <div className="card-tci-saffron p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-5">
+              <span className="text-3xl p-3.5 rounded-2xl bg-[#FF9933]/15 border border-[#FF9933]/30">📊</span>
               <div>
-                <h4 className="font-orbitron font-bold text-base text-white">CDR ANALYZER TOOL</h4>
-                <p className="font-mono text-xs text-[#8B949E] mt-0.5">Instant Call Record parsing & tower map</p>
+                <h4 className="font-orbitron font-bold text-lg text-white">CDR ANALYZER TOOL</h4>
+                <p className="font-mono text-xs text-[#94A3B8] mt-1">Instant Call Record parsing & tower map</p>
               </div>
             </div>
-            <Link href="/tools/cdr-analyzer" className="btn-cyber-primary py-2.5 px-6 text-xs whitespace-nowrap">
+            <Link href="/tools/cdr-analyzer" className="btn-tci-saffron py-3 px-6 text-xs whitespace-nowrap">
               OPEN CDR TOOL →
             </Link>
           </div>
 
           {/* IPDR Tool Banner Card */}
-          <div className="hud rounded-xl p-6 border-l-4 border-l-[#FF9933] flex flex-col sm:flex-row items-center justify-between gap-6 bg-[#040912]">
-            <div className="flex items-center gap-4">
-              <span className="text-3xl p-3 rounded-lg bg-[#FF9933]/10 border border-[#FF9933]/20">🌐</span>
+          <div className="card-tci-green p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-5">
+              <span className="text-3xl p-3.5 rounded-2xl bg-[#00FF41]/15 border border-[#00FF41]/30">🌐</span>
               <div>
-                <h4 className="font-orbitron font-bold text-base text-white">IPDR ANALYZER TOOL</h4>
-                <p className="font-mono text-xs text-[#8B949E] mt-0.5">High-speed IP Detail Record session analysis</p>
+                <h4 className="font-orbitron font-bold text-lg text-white">IPDR ANALYZER TOOL</h4>
+                <p className="font-mono text-xs text-[#94A3B8] mt-1">High-speed IP Detail Record session analysis</p>
               </div>
             </div>
-            <Link href="/tools/ipdr-analyzer" className="btn-cyber-saffron py-2.5 px-6 text-xs whitespace-nowrap">
+            <Link href="/tools/ipdr-analyzer" className="btn-tci-green py-3 px-6 text-xs whitespace-nowrap">
               OPEN IPDR TOOL →
             </Link>
           </div>
         </div>
 
         {/* ══════════ SERVICES GRID ══════════ */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {SERVICES.map((service) => (
             <div
               key={service.id}
-              className="hud rounded-xl p-7 flex flex-col justify-between transition-all duration-300 hover:border-[#00F5FF]/50 group"
-              style={{
-                borderColor: `${service.color}25`,
-                background: 'rgba(5, 9, 15, 0.78)',
-              }}
+              className={`p-8 flex flex-col justify-between ${
+                service.accent === 'saffron'
+                  ? 'card-tci-saffron'
+                  : service.accent === 'green'
+                    ? 'card-tci-green'
+                    : 'glass-card-luxury'
+              }`}
             >
-              <div>
+              <div className="space-y-4">
                 {/* Header */}
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-2xl">{service.icon}</span>
-                  <span className="font-mono text-[9px] text-[#8B949E] tracking-widest uppercase">
+                <div className="flex items-center justify-between">
+                  <span className="text-3xl">{service.icon}</span>
+                  <span className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase">
                     [{service.code}]
                   </span>
                 </div>
 
                 {/* Title */}
-                <h3
-                  className="font-orbitron font-bold text-base mb-3 tracking-wide"
-                  style={{ color: service.color }}
-                >
+                <h3 className="font-orbitron font-bold text-lg text-white tracking-wide pt-1">
                   {service.title}
                 </h3>
 
                 {/* Description */}
-                <p className="font-sans text-xs text-[#8B949E] leading-relaxed mb-6">
+                <p className="font-sans text-xs text-[#94A3B8] leading-[1.8]">
                   {service.short}
                 </p>
 
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1.5 mb-6">
+                {/* Tags with Generous Spacing */}
+                <div className="flex flex-wrap gap-2 pt-3">
                   {service.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="font-mono text-[9px] px-2 py-0.5 rounded border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] text-[#F0F6FC]/70"
+                      className="badge-pill-neutral font-medium text-[10px]"
                     >
                       {tag}
                     </span>
@@ -171,16 +170,14 @@ export default function ServicesSection() {
               </div>
 
               {/* Action Button */}
-              <Link
-                href={service.link}
-                className="btn-cyber-secondary w-full text-center py-2.5 text-xs font-mono tracking-wider mt-auto"
-                style={{
-                  borderColor: `${service.color}40`,
-                  color: service.color,
-                }}
-              >
-                [ VIEW SERVICE SPEC → ]
-              </Link>
+              <div className="pt-8">
+                <Link
+                  href={service.link}
+                  className="btn-tci-outline w-full text-center py-3 text-xs font-mono tracking-wider font-bold"
+                >
+                  [ VIEW SERVICE SPEC → ]
+                </Link>
+              </div>
             </div>
           ))}
         </div>

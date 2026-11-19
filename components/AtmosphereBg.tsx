@@ -22,19 +22,19 @@ export default function AtmosphereBg() {
     resize();
     window.addEventListener('resize', resize);
 
-    // Particle nodes configuration
-    const particleCount = Math.min(Math.floor(window.innerWidth / 16), 85);
+    // Particle nodes configuration strictly in The Cyber India brand palette (Saffron, White, Green)
+    const particleCount = Math.min(Math.floor(window.innerWidth / 20), 75);
     const particles = Array.from({ length: particleCount }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      radius: Math.random() * 1.6 + 0.6,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      radius: Math.random() * 1.5 + 0.5,
       color: Math.random() > 0.65 
-        ? '0, 245, 255' // Electric cyan
-        : Math.random() > 0.4 
-          ? '0, 255, 65'  // Emerald green
-          : '255, 153, 51' // Saffron
+        ? '255, 153, 51' // Indian Saffron
+        : Math.random() > 0.35 
+          ? '0, 255, 65'   // Indian Emerald Green
+          : '255, 255, 255' // Pure White
     }));
 
     let gridOffset = 0;
@@ -42,51 +42,43 @@ export default function AtmosphereBg() {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Soft atmospheric background smoke/vignette gradient
+      // 1. Deep stealth obsidian gradient background
       const bgGrad = ctx.createRadialGradient(
-        width * 0.5, height * 0.4, 80,
-        width * 0.5, height * 0.5, Math.max(width, height) * 0.8
+        width * 0.5, height * 0.4, 100,
+        width * 0.5, height * 0.5, Math.max(width, height) * 0.85
       );
-      bgGrad.addColorStop(0, '#060E18');
-      bgGrad.addColorStop(0.5, '#03080F');
-      bgGrad.addColorStop(1, '#010306');
+      bgGrad.addColorStop(0, '#090E18');
+      bgGrad.addColorStop(0.5, '#05080E');
+      bgGrad.addColorStop(1, '#020306');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // 2. Saffron & Green ambient atmospheric light spots
-      const saffronAura = ctx.createRadialGradient(width * 0.15, height * 0.25, 0, width * 0.15, height * 0.25, width * 0.35);
-      saffronAura.addColorStop(0, 'rgba(255, 153, 51, 0.055)');
+      // 2. Saffron & Green subtle ambient smoke nebulas
+      const saffronAura = ctx.createRadialGradient(width * 0.15, height * 0.25, 0, width * 0.15, height * 0.25, width * 0.45);
+      saffronAura.addColorStop(0, 'rgba(255, 153, 51, 0.06)');
       saffronAura.addColorStop(1, 'rgba(255, 153, 51, 0)');
       ctx.fillStyle = saffronAura;
       ctx.fillRect(0, 0, width, height);
 
-      const greenAura = ctx.createRadialGradient(width * 0.85, height * 0.75, 0, width * 0.85, height * 0.75, width * 0.4);
-      greenAura.addColorStop(0, 'rgba(0, 255, 65, 0.045)');
+      const greenAura = ctx.createRadialGradient(width * 0.85, height * 0.75, 0, width * 0.85, height * 0.75, width * 0.45);
+      greenAura.addColorStop(0, 'rgba(0, 255, 65, 0.05)');
       greenAura.addColorStop(1, 'rgba(0, 255, 65, 0)');
       ctx.fillStyle = greenAura;
       ctx.fillRect(0, 0, width, height);
 
-      const cyanAura = ctx.createRadialGradient(width * 0.5, height * 0.45, 0, width * 0.5, height * 0.45, width * 0.35);
-      cyanAura.addColorStop(0, 'rgba(0, 245, 255, 0.04)');
-      cyanAura.addColorStop(1, 'rgba(0, 245, 255, 0)');
-      ctx.fillStyle = cyanAura;
-      ctx.fillRect(0, 0, width, height);
-
-      // 3. Subtle animated cyber grid
-      gridOffset = (gridOffset + 0.15) % 60;
+      // 3. Subtle animated cyber grid with faint lines
+      gridOffset = (gridOffset + 0.12) % 70;
       ctx.lineWidth = 0.5;
-      ctx.strokeStyle = 'rgba(0, 245, 255, 0.035)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
 
-      // Vertical grid lines
-      for (let x = 0; x < width; x += 60) {
+      for (let x = 0; x < width; x += 70) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
         ctx.lineTo(x, height);
         ctx.stroke();
       }
 
-      // Horizontal moving grid lines
-      for (let y = gridOffset; y < height; y += 60) {
+      for (let y = gridOffset; y < height; y += 70) {
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(width, y);
@@ -108,12 +100,9 @@ export default function AtmosphereBg() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${p.color}, 0.75)`;
-        ctx.shadowColor = `rgba(${p.color}, 0.8)`;
-        ctx.shadowBlur = 6;
         ctx.fill();
-        ctx.shadowBlur = 0;
 
-        // Connect nearby particles
+        // Connect nearby particles with subtle white lines
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dx = p.x - p2.x;
@@ -124,9 +113,9 @@ export default function AtmosphereBg() {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            const alpha = (1 - dist / 110) * 0.16;
-            ctx.strokeStyle = `rgba(0, 245, 255, ${alpha})`;
-            ctx.lineWidth = 0.6;
+            const alpha = (1 - dist / 110) * 0.12;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+            ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         }

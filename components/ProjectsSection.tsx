@@ -1,46 +1,116 @@
 'use client';
 
+import Link from 'next/link';
+
 const PROJECTS = [
-  { id: 'P-001', name: 'VAJAR INTEL BOT', desc: 'AI-powered cybercrime investigation Telegram bot. Phone, email, social OSINT in seconds. Deployed by Cyber Cell units across India.', tech: ['Python', 'Telegram API', 'OSINT APIs', 'AI/ML'], status: 'ACTIVE', statusColor: '#00FF41' },
-  { id: 'P-002', name: 'VAJAR IP FORENSIC', desc: 'Advanced IP investigation GUI using STUN protocol for real IP detection behind VPN/proxy. Built for Cyber Cell deployment.', tech: ['Python', 'STUN Protocol', 'Network APIs', 'GUI'], status: 'ACTIVE', statusColor: '#00FF41' },
-  { id: 'P-003', name: 'CDR & IPDR ANALYZER', desc: 'Open-source tool for CDR/IPDR analysis. Eliminates 15-30 day telecom delay — instant actionable intelligence.', tech: ['Python', 'NetworkX', 'Matplotlib'], status: 'OPEN SOURCE', statusColor: '#00F5FF', link: 'https://github.com/mrcyb4r' },
-  { id: 'P-004', name: 'THE CYBER INDIA PLATFORM', desc: 'This platform — full-stack cyber intelligence website with news, tools, casework, admin infrastructure.', tech: ['Next.js', 'TypeScript', 'Firebase'], status: 'LIVE', statusColor: '#FF9933' },
+  {
+    id: 'P-001',
+    name: 'VAJAR INTEL BOT',
+    desc: 'AI-powered cybercrime investigation Telegram bot. Performs phone, email, and social OSINT in seconds. Deployed to assist authorized Cyber Cell units across India.',
+    tech: ['Python', 'Telegram API', 'OSINT APIs', 'AI/ML'],
+    status: 'ACTIVE DEPLOYMENT',
+    statusColor: '#00FF41',
+  },
+  {
+    id: 'P-002',
+    name: 'VAJAR IP FORENSIC',
+    desc: 'Advanced IP investigation GUI using STUN protocol for real IP detection behind VPN/proxy layers. Engineered for cyber forensic units.',
+    tech: ['Python', 'STUN Protocol', 'Network APIs', 'GUI'],
+    status: 'ACTIVE DEPLOYMENT',
+    statusColor: '#00FF41',
+  },
+  {
+    id: 'P-003',
+    name: 'CDR & IPDR ANALYZER',
+    desc: 'Forensic toolkit for telecom Call Detail Records and IPDR logs. Eliminates the 15–30 day telecom delay with instant client-side intelligence.',
+    tech: ['JavaScript', 'Leaflet', 'PapaParse', 'SheetJS'],
+    status: 'OPEN SOURCE',
+    statusColor: '#FF9933',
+    link: 'https://github.com/TheCyberIndia/cdr-and-ipdr',
+  },
+  {
+    id: 'P-004',
+    name: 'THE CYBER INDIA PLATFORM',
+    desc: 'Sovereign cyber intelligence platform offering web-based forensic workbenches, OSINT recon suites, and community cybersecurity education.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Web Crypto'],
+    status: 'LIVE PLATFORM',
+    statusColor: '#00FF41',
+  },
 ];
 
 export default function ProjectsSection() {
   return (
-    <section id="projects" style={{ padding: '120px 24px', background: '#020609', position: 'relative', zIndex: 2 }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        <div style={{ fontFamily: 'Share Tech Mono', fontSize: 9, letterSpacing: '0.2em', color: 'rgba(0,245,255,0.4)', marginBottom: 8 }}>{'// 03 — ACTIVE BUILDS'}</div>
-        <h2 style={{ fontFamily: 'Orbitron, monospace', fontWeight: 900, fontSize: 'clamp(22px,4vw,36px)', color: '#F0F6FC', marginBottom: 56, letterSpacing: '0.05em' }}>
-          INTEL <span style={{ color: '#00F5FF' }}>TOOLS</span>
-        </h2>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          {PROJECTS.map((p, i) => (
-            <div key={p.id} className="hud-box"
-              style={{ display: 'grid', gridTemplateColumns: '80px 1fr auto', alignItems: 'center', gap: 28, padding: '28px 30px', background: 'rgba(0,5,8,0.8)', transition: 'all 0.3s' }}
-              onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(0,245,255,0.3)'; (e.currentTarget as HTMLDivElement).style.background = 'rgba(0,245,255,0.02)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(0,245,255,0.12)'; (e.currentTarget as HTMLDivElement).style.background = 'rgba(0,5,8,0.8)'; }}>
-              <div style={{ textAlign: 'center' }}>
-                <div style={{ fontFamily: 'Share Tech Mono', fontSize: 8, color: 'rgba(0,245,255,0.25)', letterSpacing: '0.1em', marginBottom: 4 }}>{p.id}</div>
-                <div style={{ fontFamily: 'Orbitron', fontWeight: 900, fontSize: 20, color: 'rgba(0,245,255,0.08)' }}>0{i+1}</div>
-              </div>
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8, flexWrap: 'wrap' }}>
-                  <span style={{ fontFamily: 'Orbitron', fontWeight: 900, fontSize: 13, color: '#F0F6FC', letterSpacing: '0.08em' }}>{p.name}</span>
-                  <span style={{ fontFamily: 'Share Tech Mono', fontSize: 8, letterSpacing: '0.12em', padding: '3px 10px', color: p.statusColor, border: `1px solid ${p.statusColor}35`, boxShadow: `0 0 8px ${p.statusColor}20` }}>{p.status}</span>
+    <section id="projects" className="relative py-32 px-6 sm:px-8 lg:px-12 z-10 bg-[#05080E]">
+      <div className="max-w-7xl mx-auto">
+        {/* Section Header */}
+        <div className="text-center mb-20 space-y-4">
+          <div className="font-mono text-xs tracking-[0.3em] text-[#FF9933] uppercase font-bold">
+            // 03 — ACTIVE BUILDS & RESEARCH LAB
+          </div>
+          <h2 className="font-orbitron font-black text-3xl sm:text-5xl text-white tracking-wider">
+            FEATURED <span className="text-[#FF9933]">PROJECTS</span>
+          </h2>
+          <p className="font-sans text-sm sm:text-base text-[#94A3B8] max-w-2xl mx-auto leading-relaxed pt-2">
+            Original forensic and intelligence engineering solutions developed by Hariom Singh and The Cyber India team.
+          </p>
+        </div>
+
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {PROJECTS.map((p) => (
+            <div
+              key={p.id}
+              className="glass-card-luxury p-8 sm:p-10 flex flex-col justify-between"
+            >
+              <div className="space-y-5">
+                <div className="flex items-center justify-between flex-wrap gap-2">
+                  <span className="font-mono text-xs text-[#94A3B8] tracking-widest font-bold">
+                    {p.id}
+                  </span>
+                  <span
+                    className="font-mono text-[10px] tracking-widest px-3 py-1 rounded-full font-bold border"
+                    style={{
+                      color: p.statusColor,
+                      borderColor: `${p.statusColor}40`,
+                      background: `${p.statusColor}10`,
+                    }}
+                  >
+                    {p.status}
+                  </span>
                 </div>
-                <p style={{ fontFamily: 'Rajdhani, sans-serif', fontSize: 14, color: 'rgba(240,246,252,0.45)', marginBottom: 12, lineHeight: 1.6 }}>{p.desc}</p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                  {p.tech.map(t => <span key={t} style={{ fontFamily: 'Share Tech Mono', fontSize: 8, padding: '3px 8px', color: 'rgba(0,245,255,0.35)', border: '1px solid rgba(0,245,255,0.08)' }}>{t}</span>)}
+
+                <h3 className="font-orbitron font-bold text-xl text-white tracking-wide pt-1">
+                  {p.name}
+                </h3>
+
+                <p className="font-sans text-sm text-[#CBD5E1] leading-[1.8]">
+                  {p.desc}
+                </p>
+
+                {/* Tech Tags with Clean Pill Styling */}
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {p.tech.map((t) => (
+                    <span
+                      key={t}
+                      className="badge-pill-neutral font-medium text-[10px]"
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
               </div>
+
               {p.link && (
-                <a href={p.link} target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'Share Tech Mono', fontSize: 10, color: '#00F5FF', textDecoration: 'none', whiteSpace: 'nowrap', letterSpacing: '0.1em', padding: '8px 16px', border: '1px solid rgba(0,245,255,0.2)', transition: 'all 0.2s' }}
-                  onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.boxShadow = '0 0 16px rgba(0,245,255,0.2)'}
-                  onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.boxShadow = 'none'}>
-                  GITHUB →
-                </a>
+                <div className="pt-8">
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-tci-outline w-full text-center py-3 text-xs tracking-wider font-bold"
+                  >
+                    VIEW ON GITHUB →
+                  </a>
+                </div>
               )}
             </div>
           ))}

@@ -1,85 +1,81 @@
 'use client';
+
 import { useEffect, useRef, useState } from 'react';
 
 const MATRIX = [
   {
-    cat: '🔍 INVESTIGATION & INTELLIGENCE',
+    cat: 'INVESTIGATION & OSINT',
     id: 'intel',
-    color: '#00F5FF',
+    accentColor: '#FF9933',
     items: [
-      { name: 'OSINT', val: 92 },
-      { name: 'SOCMINT', val: 85 },
-      { name: 'IMINT', val: 78 },
-      { name: 'FININT', val: 75 },
-      { name: 'GEOINT', val: 80 },
+      { name: 'OSINT & Reconnaissance', val: 92 },
+      { name: 'SOCMINT & Social Profiling', val: 85 },
+      { name: 'GEOINT & Location Tracing', val: 80 },
       { name: 'Cybercrime Investigation', val: 90 },
-      { name: 'Digital Forensics', val: 82 },
-      { name: 'Dark Web Investigation', val: 76 },
-      { name: 'Cryptocurrency Tracing', val: 70 },
+      { name: 'Digital Evidence Preservation', val: 82 },
+      { name: 'Financial & Crypto Tracking', val: 75 },
     ],
   },
   {
-    cat: '⚡ TECHNICAL SKILLS',
+    cat: 'TECHNICAL FORENSICS',
     id: 'tech',
-    color: '#00FF41',
+    accentColor: '#00FF41',
     items: [
-      { name: 'Python Automation/Scripting', val: 80 },
-      { name: 'JavaScript', val: 65 },
-      { name: 'Linux / Kali Linux', val: 85 },
-      { name: 'Networking & Protocols', val: 78 },
-      { name: 'Ethical Hacking', val: 72 },
+      { name: 'Python Automation & Scripting', val: 85 },
+      { name: 'Linux & Forensic Toolkits', val: 88 },
+      { name: 'Networking & STUN Protocols', val: 82 },
       { name: 'MITRE ATT&CK Framework', val: 80 },
-      { name: 'Malware Analysis', val: 65 },
-      { name: 'Threat Hunting', val: 74 },
+      { name: 'Malware Traffic Analysis', val: 70 },
+      { name: 'Threat Intelligence Feeds', val: 78 },
     ],
   },
   {
-    cat: '🛠️ TOOLS & PLATFORMS',
+    cat: 'ANALYTICAL PLATFORMS',
     id: 'tools',
-    color: '#FF9933',
+    accentColor: '#FFFFFF',
     items: [
-      { name: 'Maltego', val: 85 },
-      { name: 'Shodan / Censys', val: 88 },
-      { name: 'SpiderFoot', val: 80 },
-      { name: 'Burp Suite', val: 72 },
-      { name: 'Wireshark', val: 78 },
-      { name: 'OSINT Framework', val: 90 },
-      { name: 'VirusTotal / URLScan.io', val: 88 },
-      { name: 'OpenCTI / MISP', val: 72 },
-      { name: 'ExifTool / Metadata Analysis', val: 82 },
+      { name: 'CDR & IPDR Analyzers', val: 95 },
+      { name: 'Shodan / Censys Recon', val: 88 },
+      { name: 'Wireshark Packet Analysis', val: 80 },
+      { name: 'OpenCTI Threat Modeling', val: 75 },
+      { name: 'ExifTool Metadata Extraction', val: 85 },
+      { name: 'Hashcalc Evidence Integrity', val: 90 },
     ],
   },
 ];
 
-function SkillBar({ name, val, color, animate }: { name: string; val: number; color: string; animate: boolean }) {
-  const getLevel = (v: number) => v >= 85 ? 'EXPERT' : v >= 75 ? 'ADVANCED' : v >= 65 ? 'PROFICIENT' : 'TRAINED';
-  const glowColor = color === '#00F5FF' ? 'rgba(0,245,255,0.4)' : color === '#00FF41' ? 'rgba(0,255,65,0.4)' : 'rgba(255,153,51,0.4)';
+function SkillBar({
+  name,
+  val,
+  color,
+  animate,
+}: {
+  name: string;
+  val: number;
+  color: string;
+  animate: boolean;
+}) {
   return (
-    <div style={{ marginBottom: 14 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 5 }}>
-        <span style={{ fontFamily: 'Share Tech Mono, monospace', fontSize: 10, color: 'rgba(240,246,252,0.7)', letterSpacing: '0.08em' }}>{name.toUpperCase()}</span>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-          <span style={{ fontFamily: 'Share Tech Mono', fontSize: 8, color: 'rgba(240,246,252,0.3)', letterSpacing: '0.1em' }}>{getLevel(val)}</span>
-          <span style={{ fontFamily: 'Orbitron, monospace', fontSize: 10, fontWeight: 700, color: color }}>{val}%</span>
-        </div>
+    <div className="mb-6 last:mb-0">
+      <div className="flex justify-between items-center mb-2 font-mono text-xs">
+        <span className="text-[#E2E8F0] tracking-wider font-medium">{name}</span>
+        <span className="font-orbitron font-bold" style={{ color }}>
+          {val}%
+        </span>
       </div>
-      <div style={{ height: 4, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.06)', position: 'relative', overflow: 'hidden' }}>
-        <div style={{
-          height: '100%',
-          width: animate ? `${val}%` : '0%',
-          background: `linear-gradient(90deg, ${color}55, ${color})`,
-          boxShadow: animate ? `0 0 8px ${glowColor}` : 'none',
-          transition: 'width 1.2s ease, box-shadow 0.5s ease',
-          position: 'relative',
-        }}>
-          <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 3, background: color, boxShadow: `0 0 6px ${color}` }} />
-        </div>
-      </div>
-      {/* Tick marks */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 2 }}>
-        {[0,25,50,75,100].map(t => (
-          <div key={t} style={{ fontFamily: 'Share Tech Mono', fontSize: 6, color: 'rgba(255,255,255,0.12)' }}>{t}</div>
-        ))}
+      <div className="h-2 w-full bg-[#05080E] rounded-full overflow-hidden border border-[rgba(255,255,255,0.08)]">
+        <div
+          className="h-full rounded-full transition-all duration-1000 ease-out"
+          style={{
+            width: animate ? `${val}%` : '0%',
+            background: color === '#FF9933' 
+              ? 'linear-gradient(90deg, #FF9933 0%, #FFB366 100%)' 
+              : color === '#00FF41'
+                ? 'linear-gradient(90deg, #00FF41 0%, #4ADE80 100%)'
+                : 'linear-gradient(90deg, #FFFFFF 0%, #CBD5E1 100%)',
+            boxShadow: `0 0 10px ${color}40`,
+          }}
+        />
       </div>
     </div>
   );
@@ -90,57 +86,69 @@ export default function CapabilitiesSection() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setAnimate(true); }, { threshold: 0.1 });
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) setAnimate(true);
+    }, { threshold: 0.1 });
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
   }, []);
 
   return (
-    <section id="capabilities" ref={ref} style={{ padding: '120px 24px', background: '#020609', position: 'relative', zIndex: 2 }}>
-      {/* Top HUD line */}
-      <div className="cyber-line" style={{ marginBottom: 60 }} />
-
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        {/* Header */}
-        <div style={{ marginBottom: 60, textAlign: 'center' }}>
-          <div style={{ fontFamily: 'Share Tech Mono', fontSize: 9, letterSpacing: '0.3em', color: 'rgba(0,245,255,0.4)', marginBottom: 8 }}>
-            {'// '}CLASSIFIED — OPERATOR CAPABILITY MATRIX
+    <section id="capabilities" ref={ref} className="relative py-32 px-6 sm:px-8 lg:px-12 z-10 bg-[#04060A]">
+      <div className="max-w-7xl mx-auto">
+        {/* Header with Generous Spacing */}
+        <div className="text-center mb-20 space-y-4">
+          <div className="font-mono text-xs tracking-[0.3em] text-[#FF9933] uppercase font-bold">
+            // OPERATIONAL PROFICIENCY & CAPABILITIES
           </div>
-          <h2 className="glitch" data-text="SKILL MATRIX" style={{ fontFamily: 'Orbitron, monospace', fontWeight: 900, fontSize: 'clamp(24px,4vw,40px)', color: '#F0F6FC', letterSpacing: '0.08em', marginBottom: 8 }}>
-            SKILL MATRIX
+          <h2 className="font-orbitron font-black text-3xl sm:text-5xl text-white tracking-wider">
+            SKILL & CAPABILITY <span className="text-[#FF9933]">MATRIX</span>
           </h2>
-          <div style={{ fontFamily: 'Share Tech Mono', fontSize: 9, color: 'rgba(0,245,255,0.3)', letterSpacing: '0.15em' }}>
-            SIGNAL STRENGTH READOUT — INTELLIGENCE OPERATOR: HARIOM SINGH
-          </div>
+          <p className="font-sans text-sm sm:text-base text-[#94A3B8] max-w-2xl mx-auto leading-relaxed pt-2">
+            Verified technical competencies across cybercrime investigations, open-source intelligence, telecom analytics, and forensic data preservation.
+          </p>
         </div>
 
-        {/* Grid */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: 2 }}>
-          {MATRIX.map(cat => (
-            <div key={cat.id} className="hud-box" style={{ padding: '32px 28px', background: 'rgba(0,5,8,0.8)', transition: 'border-color 0.3s' }}
-              onMouseEnter={e => (e.currentTarget as HTMLDivElement).style.borderColor = `${cat.color}40`}
-              onMouseLeave={e => (e.currentTarget as HTMLDivElement).style.borderColor = 'rgba(0,245,255,0.12)'}
+        {/* Matrix Grid with Spacious Luxury Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {MATRIX.map((cat) => (
+            <div
+              key={cat.id}
+              className={`p-8 sm:p-10 ${
+                cat.accentColor === '#FF9933'
+                  ? 'card-tci-saffron'
+                  : cat.accentColor === '#00FF41'
+                    ? 'card-tci-green'
+                    : 'glass-card-luxury'
+              }`}
             >
-              {/* Cat header */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 28, paddingBottom: 16, borderBottom: `1px solid ${cat.color}18` }}>
-                <div style={{ width: 3, height: 24, background: cat.color, boxShadow: `0 0 8px ${cat.color}` }} />
-                <div>
-                  <div style={{ fontFamily: 'Orbitron, monospace', fontWeight: 900, fontSize: 11, color: cat.color, letterSpacing: '0.12em' }}>{cat.cat}</div>
-                  <div style={{ fontFamily: 'Share Tech Mono', fontSize: 8, color: 'rgba(255,255,255,0.2)', letterSpacing: '0.1em', marginTop: 2 }}>
-                    SIG_MATRIX: {cat.items.length} MODULES LOADED
-                  </div>
-                </div>
+              {/* Category Header with Breathing Room */}
+              <div className="flex items-center gap-3.5 mb-8 pb-4 border-b border-[rgba(255,255,255,0.08)]">
+                <div
+                  className="w-3 h-7 rounded-full"
+                  style={{ background: cat.accentColor, boxShadow: `0 0 12px ${cat.accentColor}` }}
+                />
+                <h3 className="font-orbitron font-bold text-base text-white tracking-wider">
+                  {cat.cat}
+                </h3>
               </div>
 
-              {cat.items.map(item => (
-                <SkillBar key={item.name} name={item.name} val={item.val} color={cat.color} animate={animate} />
-              ))}
+              {/* Skills */}
+              <div className="space-y-5">
+                {cat.items.map((item) => (
+                  <SkillBar
+                    key={item.name}
+                    name={item.name}
+                    val={item.val}
+                    color={cat.accentColor}
+                    animate={animate}
+                  />
+                ))}
+              </div>
             </div>
           ))}
         </div>
       </div>
-
-      <div className="cyber-line" style={{ marginTop: 60 }} />
     </section>
   );
 }

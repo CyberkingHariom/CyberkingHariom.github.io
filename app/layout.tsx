@@ -60,9 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body suppressHydrationWarning className="bg-[#020408] text-[#F0F6FC] antialiased">
-        <div id="cursor-dot" aria-hidden="true" />
-        <div id="cursor-ring" aria-hidden="true" />
+      <body suppressHydrationWarning className="bg-[#05080E] text-[#F8FAFC] antialiased">
         {children}
       </body>
     </html>

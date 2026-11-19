@@ -41,7 +41,7 @@ export default function HeroSection() {
         if (typed.length < currentRole.length) {
           setTyped(currentRole.slice(0, typed.length + 1));
         } else {
-          setTimeout(() => setIsDeleting(true), 2400);
+          setTimeout(() => setIsDeleting(true), 2500);
         }
       } else {
         if (typed.length > 0) {
@@ -51,7 +51,7 @@ export default function HeroSection() {
           setRoleIdx((prev) => (prev + 1) % ROLES.length);
         }
       }
-    }, isDeleting ? 25 : 55);
+    }, isDeleting ? 25 : 60);
 
     return () => clearTimeout(timeout);
   }, [typed, isDeleting, roleIdx]);
@@ -60,7 +60,6 @@ export default function HeroSection() {
   useEffect(() => {
     if (videoRef.current) {
       videoRef.current.play().catch(() => {
-        // Fallback gracefully to poster image if browser blocks autoplay
         setVideoError(true);
       });
     }
@@ -69,104 +68,88 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden z-10"
+      className="relative min-h-[92vh] flex items-center justify-center pt-32 pb-24 px-6 sm:px-8 lg:px-12 overflow-hidden z-10"
     >
-      {/* Corner HUD Brackets */}
-      <div className="absolute top-24 left-6 w-12 h-12 border-t-2 border-l-2 border-[#00F5FF]/40 pointer-events-none hidden md:block" />
-      <div className="absolute top-24 right-6 w-12 h-12 border-t-2 border-r-2 border-[#00F5FF]/40 pointer-events-none hidden md:block" />
-      <div className="absolute bottom-8 left-6 w-12 h-12 border-b-2 border-l-2 border-[#00F5FF]/40 pointer-events-none hidden md:block" />
-      <div className="absolute bottom-8 right-6 w-12 h-12 border-b-2 border-r-2 border-[#00F5FF]/40 pointer-events-none hidden md:block" />
-
-      {/* Top Status Readout */}
-      <div className="absolute top-24 right-8 text-right font-mono text-[10px] tracking-widest text-[#00F5FF]/40 hidden lg:block leading-relaxed">
-        <div>SYS_TIME: <span className="text-[#00F5FF]">{sysTime}</span></div>
-        <div>NODE: <span className="text-white">TCI-BHARAT-001</span></div>
-        <div>ENCRYPTION: <span className="text-[#00FF41]">AES-256 GCM [ACTIVE]</span></div>
-      </div>
-
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* ══════════ LEFT COLUMN: BRAND & VALUE PROPOSITION ══════════ */}
-        <div className="lg:col-span-7 flex flex-col items-start text-left z-20">
+        <div className="lg:col-span-7 flex flex-col items-start text-left z-20 space-y-6">
           {/* Tactical Verification Badge */}
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full font-mono text-[11px] tracking-widest border border-[rgba(0,255,65,0.35)] bg-[rgba(0,255,65,0.06)] text-[#00FF41] mb-6 shadow-[0_0_15px_rgba(0,255,65,0.15)]">
-            <span className="w-2 h-2 rounded-full bg-[#00FF41] animate-ping" />
-            <span>AUTHENTIC SOVEREIGN CYBER DEFENSE INITIATIVE</span>
+          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full font-mono text-xs tracking-widest border border-[rgba(0,255,65,0.35)] bg-[rgba(0,255,65,0.08)] text-[#00FF41] shadow-[0_0_20px_rgba(0,255,65,0.15)]">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#00FF41] animate-ping" />
+            <span className="font-semibold">AUTHENTIC SOVEREIGN CYBER DEFENSE INITIATIVE</span>
           </div>
 
           {/* Three-Color Typography Brand Title */}
-          <h1 className="font-orbitron font-black text-4xl sm:text-6xl lg:text-7xl tracking-wider leading-[1.08] mb-4">
-            <span className="text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.4)]">THE </span>
-            <span className="text-[#FF9933] drop-shadow-[0_0_25px_rgba(255,153,51,0.5)]">CYBER </span>
-            <span className="text-[#00FF41] drop-shadow-[0_0_25px_rgba(0,255,65,0.5)]">INDIA </span>
+          <h1 className="font-orbitron font-black text-4xl sm:text-6xl lg:text-7xl tracking-wider leading-[1.12]">
+            <span className="text-white drop-shadow-[0_0_25px_rgba(255,255,255,0.4)]">THE </span>
+            <span className="text-[#FF9933] drop-shadow-[0_0_30px_rgba(255,153,51,0.5)]">CYBER </span>
+            <span className="text-[#00FF41] drop-shadow-[0_0_30px_rgba(0,255,65,0.5)]">INDIA </span>
             <span className="text-3xl sm:text-5xl lg:text-6xl align-middle">🇮🇳</span>
           </h1>
 
           {/* Platform Identity */}
-          <div className="font-orbitron font-bold text-lg sm:text-2xl text-[#00F5FF] tracking-[0.16em] mb-3 uppercase">
-            INDIA'S CYBER INTELLIGENCE PLATFORM
+          <div className="font-orbitron font-bold text-lg sm:text-2xl text-white tracking-[0.18em] uppercase pt-1">
+            INDIA&apos;S CYBER INTELLIGENCE PLATFORM
           </div>
 
-          {/* Tri-Pillar Tagline */}
-          <div className="flex items-center gap-3 font-mono text-sm sm:text-base tracking-[0.25em] text-[#FF9933] mb-6 font-semibold">
-            <span>LEARN</span>
-            <span className="text-white/40">•</span>
-            <span>INVESTIGATE</span>
-            <span className="text-white/40">•</span>
+          {/* Tri-Pillar Tagline with Generous Spacing */}
+          <div className="flex items-center gap-6 font-mono text-sm sm:text-base tracking-[0.3em] font-bold py-1">
+            <span className="text-[#FF9933]">LEARN</span>
+            <span className="text-white/30">•</span>
+            <span className="text-white">INVESTIGATE</span>
+            <span className="text-white/30">•</span>
             <span className="text-[#00FF41]">PROTECT</span>
           </div>
 
           {/* Mission Description */}
-          <p className="font-sans text-sm sm:text-base text-[#8B949E] leading-relaxed max-w-2xl mb-6">
+          <p className="font-sans text-sm sm:text-base text-[#94A3B8] leading-[1.8] max-w-2xl">
             Pioneering autonomous intelligence, CDR/IPDR telecom analytics, digital forensics, and proactive defense engineering to secure Indian cyberspace. Founded by <strong className="text-white font-semibold">Hariom Singh</strong>.
           </p>
 
           {/* Animated Active Role Readout */}
-          <div className="font-mono text-xs sm:text-sm tracking-wider text-[#00F5FF] mb-8 bg-[#040812]/80 border border-[rgba(0,245,255,0.2)] px-4 py-2.5 rounded-lg w-full max-w-xl flex items-center gap-2">
-            <span className="text-[#FF9933]">{'>'} ACTIVE_OPERATIONS:</span>
-            <span className="text-white">{typed}</span>
-            <span className="text-[#00F5FF] animate-pulse">█</span>
+          <div className="font-mono text-xs sm:text-sm tracking-wider text-white bg-[#0C121E]/90 border border-[rgba(255,255,255,0.14)] px-5 py-3.5 rounded-xl w-full max-w-xl flex items-center gap-3 shadow-lg">
+            <span className="text-[#FF9933] font-bold">{'>'} ACTIVE_OPERATIONS:</span>
+            <span className="text-white font-medium">{typed}</span>
+            <span className="text-[#FF9933] animate-pulse">█</span>
           </div>
 
           {/* Two Primary Action Buttons */}
-          <div className="flex flex-wrap gap-4 items-center">
+          <div className="flex flex-wrap gap-5 items-center pt-2">
             <Link
               href="/#services"
-              className="btn-cyber-primary text-xs sm:text-sm tracking-widest py-3.5 px-8 rounded font-mono font-bold"
+              className="btn-tci-saffron"
             >
               [ EXPLORE SERVICES ]
             </Link>
 
             <Link
               href="/#tools"
-              className="btn-cyber-secondary text-xs sm:text-sm tracking-widest py-3.5 px-8 rounded font-mono font-bold"
+              className="btn-tci-green"
             >
               [ EXPLORE TOOLS ]
             </Link>
           </div>
 
-          {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-3 gap-4 sm:gap-8 mt-10 pt-6 border-t border-[rgba(0,245,255,0.12)] w-full max-w-xl">
-            <div>
-              <div className="font-orbitron font-black text-xl sm:text-2xl text-[#00F5FF]">100%</div>
-              <div className="font-mono text-[9px] sm:text-[10px] text-[#8B949E] tracking-wider mt-0.5">STANDALONE PRIVACY</div>
+          {/* Quick Metrics Bar with Generous Spacing */}
+          <div className="grid grid-cols-3 gap-6 sm:gap-10 pt-8 border-t border-[rgba(255,255,255,0.1)] w-full max-w-xl">
+            <div className="glass-card-luxury p-4 text-center">
+              <div className="font-orbitron font-black text-xl sm:text-2xl text-white">100%</div>
+              <div className="font-mono text-[10px] text-[#94A3B8] tracking-widest mt-1">CLIENT PRIVACY</div>
             </div>
-            <div>
+            <div className="glass-card-luxury p-4 text-center">
               <div className="font-orbitron font-black text-xl sm:text-2xl text-[#FF9933]">2+</div>
-              <div className="font-mono text-[9px] sm:text-[10px] text-[#8B949E] tracking-wider mt-0.5">FORENSIC CORE ENGINES</div>
+              <div className="font-mono text-[10px] text-[#94A3B8] tracking-widest mt-1">FORENSIC ENGINES</div>
             </div>
-            <div>
+            <div className="glass-card-luxury p-4 text-center">
               <div className="font-orbitron font-black text-xl sm:text-2xl text-[#00FF41]">SEC 65B</div>
-              <div className="font-mono text-[9px] sm:text-[10px] text-[#8B949E] tracking-wider mt-0.5">LEGAL ADMISSIBLE</div>
+              <div className="font-mono text-[10px] text-[#94A3B8] tracking-widest mt-1">LEGAL ADMISSIBLE</div>
             </div>
           </div>
         </div>
 
         {/* ══════════ RIGHT COLUMN: ANONYMOUS CYBER WARRIOR HERO ══════════ */}
         <div className="lg:col-span-5 flex justify-center items-center relative z-20">
-          <div className="hero-warrior-wrapper">
-            {/* Ambient Electric Cyan & Emerald Glow Pod */}
-            <div className="absolute -inset-4 rounded-2xl bg-gradient-to-tr from-[#00F5FF]/15 via-[#FF9933]/10 to-[#00FF41]/15 blur-2xl pointer-events-none" />
-
+          <div className="hero-video-box">
             {/* Video Character Element with Fallback */}
             {!videoError ? (
               <video
@@ -179,31 +162,27 @@ export default function HeroSection() {
                 playsInline
                 onLoadedData={() => setVideoLoaded(true)}
                 onError={() => setVideoError(true)}
-                className="hero-warrior-video transition-opacity duration-700"
+                className="hero-video-element transition-opacity duration-700"
                 style={{ opacity: videoLoaded ? 1 : 0.9 }}
                 aria-label="The Cyber India Anonymous Cyber Warrior character"
               />
             ) : (
-              /* Fallback static poster image if video playback fails */
               <img
                 src="/media/cyber_warrior_poster.jpg"
                 alt="The Cyber India Anonymous Cyber Warrior"
-                className="hero-warrior-video"
+                className="hero-video-element"
               />
             )}
 
             {/* Character Info Overlay Badges */}
-            <div className="absolute top-4 left-4 font-mono text-[9px] tracking-wider bg-[#020408]/85 border border-[#00F5FF]/30 text-[#00F5FF] px-2.5 py-1 rounded backdrop-blur-md">
+            <div className="absolute top-5 left-5 font-mono text-[10px] tracking-widest bg-[#05080E]/90 border border-[rgba(255,255,255,0.2)] text-white px-3.5 py-1.5 rounded-full backdrop-blur-md">
               STATUS: VIGILANT
             </div>
 
-            <div className="absolute bottom-4 right-4 font-mono text-[9px] tracking-wider bg-[#020408]/85 border border-[#00FF41]/30 text-[#00FF41] px-2.5 py-1 rounded backdrop-blur-md flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00FF41] animate-ping" />
-              <span>THE CYBER INDIA</span>
+            <div className="absolute bottom-5 right-5 font-mono text-[10px] tracking-widest bg-[#05080E]/90 border border-[#00FF41]/40 text-[#00FF41] px-3.5 py-1.5 rounded-full backdrop-blur-md flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#00FF41] animate-ping" />
+              <span className="font-semibold">THE CYBER INDIA</span>
             </div>
-
-            {/* Future Three.js 3D GLB Integration Hook Placeholder */}
-            <div id="threejs-warrior-canvas" className="hidden" aria-hidden="true" />
           </div>
         </div>
       </div>

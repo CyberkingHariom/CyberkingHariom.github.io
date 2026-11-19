@@ -1,4 +1,5 @@
 'use client';
+
 import { useEffect, useRef } from 'react';
 
 export default function CustomCursor() {
@@ -18,11 +19,15 @@ export default function CustomCursor() {
     };
     window.addEventListener('mousemove', onMove);
 
-    // Scale up on hover
-    const onEnter = () => { if (cursor) cursor.style.transform = 'translate(-50%,-50%) scale(1.5)'; };
-    const onLeave = () => { if (cursor) cursor.style.transform = 'translate(-50%,-50%) scale(1)'; };
+    const onEnter = () => {
+      if (cursor) cursor.style.transform = 'translate(-50%, -50%) scale(1.6)';
+    };
+    const onLeave = () => {
+      if (cursor) cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+    };
+
     const attach = () => {
-      document.querySelectorAll('a,button,[data-cursor-hover]').forEach(el => {
+      document.querySelectorAll('a, button, [data-cursor-hover]').forEach((el) => {
         el.addEventListener('mouseenter', onEnter);
         el.addEventListener('mouseleave', onLeave);
       });
@@ -32,11 +37,11 @@ export default function CustomCursor() {
     obs.observe(document.body, { childList: true, subtree: true });
 
     const animate = () => {
-      smoothRef.current.x += (posRef.current.x - smoothRef.current.x) * 0.18;
-      smoothRef.current.y += (posRef.current.y - smoothRef.current.y) * 0.18;
+      smoothRef.current.x += (posRef.current.x - smoothRef.current.x) * 0.22;
+      smoothRef.current.y += (posRef.current.y - smoothRef.current.y) * 0.22;
       if (cursor) {
         cursor.style.left = smoothRef.current.x + 'px';
-        cursor.style.top  = smoothRef.current.y + 'px';
+        cursor.style.top = smoothRef.current.y + 'px';
       }
       rafRef.current = requestAnimationFrame(animate);
     };
@@ -52,19 +57,16 @@ export default function CustomCursor() {
   return (
     <div
       ref={cursorRef}
+      className="fixed pointer-events-none z-[999999] rounded-full hidden md:block"
       style={{
-        position: 'fixed',
-        pointerEvents: 'none',
-        zIndex: 999999,
-        transform: 'translate(-50%,-50%)',
-        fontSize: 22,
-        lineHeight: 1,
-        userSelect: 'none',
+        width: 14,
+        height: 14,
+        background: 'rgba(255, 153, 51, 0.4)',
+        border: '1.5px solid #FF9933',
+        boxShadow: '0 0 12px rgba(255, 153, 51, 0.6)',
+        transform: 'translate(-50%, -50%)',
         transition: 'transform 0.15s ease',
-        filter: 'drop-shadow(0 0 6px rgba(0,245,255,0.7))',
       }}
-    >
-      🐭
-    </div>
+    />
   );
 }
