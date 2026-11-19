@@ -1,612 +1,269 @@
 'use client';
 
-import { useState } from 'react';
+import Link from 'next/link';
 
-type Category = 'ALL' | 'OSINT' | 'INVESTIGATION' | 'SECURITY' | 'FORENSICS' | 'UTILITIES';
-
-interface ToolItem {
+interface ToolCard {
   id: string;
-  icon: string;
   name: string;
-  subtitle: string;
+  badge: string;
+  badgeColor: string;
+  icon: string;
   desc: string;
   features: string[];
-  categories: Category[];
-  status: string;
-  statusColor: string;
-  accentColor: string;
-  warning: string | null;
-  github?: string;
-  terminalLogs: string[];
-  howItWorks: string[];
-  useCases: string[];
+  specs: string;
+  buttonText: string;
+  toolUrl: string;
+  isPrimary?: boolean;
 }
 
-const TOOLS: ToolItem[] = [
+const TOOLS_LIST: ToolCard[] = [
   {
-    id: 'vajar-intel-bot',
-    icon: '🤖',
-    name: 'VAJAR INTEL BOT',
-    subtitle: 'TELEGRAM + CLI INTELLIGENCE AGENT',
-    desc: "India's first AI-powered cybercrime investigation bot. Provide a phone number, email, or social link — get a complete digital profile in seconds.",
-    features: [
-      'Phone Number OSINT Lookup (India-optimized)',
-      'Email Address Deep Tracking',
-      'Social Media Footprint Extraction',
-      'Data Breach Cross-Reference',
-      'AI-Based Suspect Profiling',
-      'Auto Court-Ready PDF Report',
-    ],
-    categories: ['OSINT', 'INVESTIGATION'],
-    status: 'ACTIVE DEPLOYMENT',
-    statusColor: '#00FF41',
-    accentColor: '#00F5FF',
-    warning: 'Education & law enforcement use only. Authorized personnel only.',
-    terminalLogs: [
-      'root@thecyberindia:~$ vajar --investigate --target +9184710XXXXX',
-      '⠿ Initializing OSINT Engine...',
-      '✓ Telecom Node: RESOLVED (UP East Circle)',
-      '✓ Linked Accounts: FOUND (WhatsApp, Telegram, Truecaller)',
-      '✓ Data Breach Cross-Ref: 2 records indexed (Anonymized)',
-      '✓ Suspect Profile Graph: COMPILED',
-      '📄 Court-ready Dossier PDF: GENERATED (/cases/out_8471.pdf)'
-    ],
-    howItWorks: [
-      'Input identifier parsed and sanitized through validation filters',
-      'Distributed query engine queries 25+ open-source and telecom data points',
-      'AI heuristic layer calculates risk indicators & pattern associations',
-      'Section 65B compliant forensic summary export'
-    ],
-    useCases: [
-      'Rapid suspect profiling during first 24 hours of cyber complaints',
-      'Tracing origin circles for cyber fraud & extortion rings',
-      'Automated evidence collation for official case diaries'
-    ]
-  },
-  {
-    id: 'vajar-ip-forensic',
-    icon: '🌐',
-    name: 'VAJAR IP FORENSIC',
-    subtitle: 'STUN PROTOCOL NETWORK INTELLIGENCE',
-    desc: 'Advanced IP investigation software using STUN protocol techniques to uncover real IP addresses even behind VPN or proxy.',
-    features: [
-      'Real IP Detection via STUN Protocol',
-      'ISP + ASN Network Mapping',
-      'TOR Exit Node Detection',
-      'VPN / Proxy Fingerprinting',
-      'Threat Intelligence Integration',
-      'Court-Ready PDF Export',
-    ],
-    categories: ['SECURITY', 'FORENSICS', 'INVESTIGATION'],
-    status: 'ACTIVE DEPLOYMENT',
-    statusColor: '#00FF41',
-    accentColor: '#FF9933',
-    warning: 'Strictly for verified Police & authorized Cyber Investigators only.',
-    terminalLogs: [
-      'root@thecyberindia:~$ vajar-stun --trace-session --session-id 44892',
-      '⠿ Establishing STUN/WebRTC bind request...',
-      '⚡ Candidate Gathering: host, srflx, relay',
-      '⚠ VPN Virtual Interface Detected: WireGuard (10.2.0.1)',
-      '✓ Public NAT Reflection: 103.212.XX.XX (Real ISP IP)',
-      '✓ ASN Resolved: AS133982 (Jio Fiber Telecom)',
-      '✓ Geolocation Coordinates: Lat 26.50 / Long 83.78'
-    ],
-    howItWorks: [
-      'Sends crafted STUN binding requests to uncover reflexive public transport addresses',
-      'Identifies WebRTC candidate leaks across browser sessions',
-      'Bypasses conventional residential VPN proxies by analyzing UDP transport routing',
-      'Correlates ASN routing table and telecom provider ownership'
-    ],
-    useCases: [
-      'Unmasking suspects operating behind commercial VPNs in financial scams',
-      'Detecting relay proxies used by malicious actors targeting e-commerce portals',
-      'Assisting State Cyber Cells in ISP notice drafting'
-    ]
-  },
-  {
-    id: 'cdr-ipdr-tool',
+    id: 'cdr-analyzer',
+    name: 'CDR ANALYZER',
+    badge: 'CRITICAL INVESTIGATION TOOL',
+    badgeColor: '#00F5FF',
     icon: '📊',
-    name: 'CDR & IPDR TOOL',
-    subtitle: 'CALL & IP DETAIL RECORD ANALYZER',
-    desc: 'Python-based CDR and IPDR analysis tool published on GitHub. Solves the 15–30 day CDR delay problem — giving investigators instant actionable intelligence from telecom data.',
+    desc: 'High-speed Call Detail Record parsing & tower triangulation engine. Eliminates the 15–30 day telecom format delay to give investigating officers immediate actionable intelligence.',
     features: [
-      'CDR Pattern Analysis',
-      'IPDR Timeline Reconstruction',
-      'Suspect Location Correlation',
-      'Network Graph Visualization',
+      'Multi-telecom CSV & Excel format auto-normalization (Airtel, Jio, Vi, BSNL)',
+      'Tower movement timeline & interactive Leaflet geographical cluster map',
+      'Common number extraction across multi-suspect CDR dumps',
+      'Instant Section 65B compliant Excel and PDF forensic report exports',
     ],
-    categories: ['INVESTIGATION', 'FORENSICS'],
-    status: 'OPEN SOURCE',
-    statusColor: '#00F5FF',
-    accentColor: '#00FF41',
-    warning: null,
-    github: 'https://github.com/mrcyb4r',
-    terminalLogs: [
-      'root@thecyberindia:~$ python cdr_ipdr_analyzer.py --input raw_cdr_dump.csv',
-      '⠿ Parsing 14,820 CDR call records...',
-      '✓ Tower Triangulation Map Generated: 4 distinct clusters',
-      '✓ Frequent Contact Analysis: Top 3 common numbers isolated',
-      '✓ Tower Switch Correlation: Movement timeline reconstructed',
-      '✓ Interactive NetworkX HTML Map: SAVED'
-    ],
-    howItWorks: [
-      'Ingests standardized CSV/Excel dumps from telecom providers (Airtel, Jio, Vi, BSNL)',
-      'Normalizes timestamps, Cell ID, Azimuth, and call duration vectors',
-      'Applies graph theory clustering to identify conspirator networks',
-      'Generates interactive HTML maps and timeline charts'
-    ],
-    useCases: [
-      'Instant cell tower movement tracing for missing persons & absconding suspects',
-      'Finding common confederate numbers across multiple victims',
-      'Eliminating telecom formatting headaches for investigating officers'
-    ]
+    specs: 'CLIENT-SIDE PRIVACY • ZERO SERVER LOGS • 100K+ RECORDS',
+    buttonText: 'OPEN CDR TOOL',
+    toolUrl: '/tools/cdr-analyzer',
+    isPrimary: true,
   },
   {
-    id: 'username-search',
-    icon: '👤',
-    name: 'USERNAME SEARCH',
-    subtitle: 'CROSS-PLATFORM IDENTITY TRACER',
-    desc: 'Track a username across 100+ social platforms and services. Identify digital footprints and cross-platform identity correlation.',
+    id: 'ipdr-analyzer',
+    name: 'IPDR ANALYZER',
+    badge: 'NETWORK FORENSIC ENGINE',
+    badgeColor: '#FF9933',
+    icon: '🌐',
+    desc: 'Internet Protocol Detail Record analysis system. Correlates public/private NAT IP translations, destination ports, and session timestamps to establish suspect device attribution.',
     features: [
-      '100+ Platform Coverage',
-      'Social Media Footprint',
-      'Account Verification',
-      'Export Results',
+      'Massive IPDR log file ingestion with high-speed PapaParse processing',
+      'Dynamic session duration & peak activity interactive Chart.js graphs',
+      'ISP, ASN, and port-level protocol classification',
+      'Automated court-ready timeline reconstruction & forensic audit trail',
     ],
-    categories: ['OSINT', 'UTILITIES'],
-    status: 'RESEARCH',
-    statusColor: '#FF9933',
-    accentColor: '#00F5FF',
-    warning: 'Educational & defensive research use only.',
-    terminalLogs: [
-      'root@thecyberindia:~$ username-intel --user target_alias_2026',
-      '⠿ Scanning 120+ public social registries...',
-      '✓ Instagram: FOUND (https://instagram.com/target_alias_2026)',
-      '✓ GitHub: FOUND (Activity in repository: bot-infra)',
-      '✓ Telegram: FOUND (@target_alias_2026)',
-      '✓ Steam Community: FOUND',
-      '✓ Identity Confidence Score: 88%'
-    ],
-    howItWorks: [
-      'Asynchronously checks existence endpoints across 120+ platforms',
-      'Validates HTTP status codes and response signature matches',
-      'Extracts public bio text and avatar hashes for visual correlation'
-    ],
-    useCases: [
-      'Mapping suspect usernames across gaming, developer, and social networks',
-      'Identifying aliases used in cyber bullying or impersonation',
-      'OSINT research on threat actors'
-    ]
+    specs: 'CLIENT-SIDE EXECUTION • RAW LOG SUPPORT • HIGH-PRECISION TIMELINE',
+    buttonText: 'OPEN IPDR TOOL',
+    toolUrl: '/tools/ipdr-analyzer',
+    isPrimary: true,
   },
   {
-    id: 'domain-intel',
+    id: 'osint-tools',
+    name: 'OSINT INVESTIGATION SUITE',
+    badge: 'RECONNAISSANCE',
+    badgeColor: '#00FF41',
     icon: '🔍',
-    name: 'DOMAIN INTEL',
-    subtitle: 'DNS & WHOIS INVESTIGATION',
-    desc: 'Comprehensive domain intelligence gathering — DNS records, WHOIS data, IP resolution, reverse lookups, and infrastructure mapping.',
+    desc: 'Automated open-source intelligence gathering across public domain registries, DNS hierarchy, and public records for suspect profiling.',
     features: [
-      'WHOIS Data Extraction',
-      'DNS Record Analysis',
-      'IP Resolution',
-      'Reverse Lookup',
+      'DNS hierarchy & mail exchange (MX) risk scoring',
+      'WHOIS registrar extraction & historical domain tracking',
+      'Public username discovery across 100+ platforms',
+      'Automated threat indicators and entity mapping',
     ],
-    categories: ['OSINT', 'UTILITIES'],
-    status: 'RESEARCH',
-    statusColor: '#FF9933',
-    accentColor: '#00FF41',
-    warning: null,
-    terminalLogs: [
-      'root@thecyberindia:~$ domain-intel --target scam-portal-verify.in',
-      '⠿ Resolving DNS Hierarchy (A, AAAA, MX, TXT, NS)...',
-      '✓ Registrar: PublicDomainRegistry (Registered 2 days ago)',
-      '✓ Name Servers: ns1.bulletproof-dns.xyz',
-      '✓ Mail Server MX: Missing (High Phishing Risk)',
-      '✓ Reverse IP Lookup: 14 other suspicious domains hosted on same IP'
-    ],
-    howItWorks: [
-      'Performs DNS queries across authoritative nameservers',
-      'Extracts historical WHOIS archives and registrar contacts',
-      'Performs reverse IP lookup to reveal co-hosted malicious landing pages'
-    ],
-    useCases: [
-      'Takedown preparation for fraudulent banking & government imitation websites',
-      'Investigating phishing infrastructure networks',
-      'Verifying legitimate domain ownership'
-    ]
+    specs: 'OPEN SOURCE INTELLIGENCE • LAWFUL PUBLIC RECORDS',
+    buttonText: 'ACCESS OSINT SUITE',
+    toolUrl: '/tools/osint-tools',
   },
   {
-    id: 'hash-calc',
-    icon: '#',
-    name: 'EVIDENCE HASH CALC',
-    subtitle: 'DIGITAL EVIDENCE INTEGRITY TOOL',
-    desc: 'Calculate and verify file hashes (MD5, SHA-1, SHA-256, SHA-512) for digital evidence integrity in forensic investigations.',
+    id: 'ip-intelligence',
+    name: 'IP INTELLIGENCE & STUN',
+    badge: 'DEFENSE RESEARCH',
+    badgeColor: '#00F5FF',
+    icon: '📡',
+    desc: 'STUN protocol analysis and network transport reconnaissance. Identifies reflexive public transport addresses and VPN proxy structures.',
     features: [
-      'MD5 / SHA-1 / SHA-256 / SHA-512',
-      'File Integrity Verification',
-      'Chain of Custody Support',
-      'Batch Processing',
+      'STUN/WebRTC candidate gathering and NAT unmasking research',
+      'ASN routing table and autonomous system mapping',
+      'Tor exit node & proxy header verification',
+      'Detailed network path & ISP ownership reports',
     ],
-    categories: ['FORENSICS', 'UTILITIES'],
-    status: 'UTILITIES',
-    statusColor: '#7FB3C8',
-    accentColor: '#FF9933',
-    warning: null,
-    terminalLogs: [
-      'root@thecyberindia:~$ hash-calc --file /evidence/seized_disk_img.dd',
-      '⠿ Streaming bytes through cryptographic engines...',
-      '✓ MD5:    9e107d9d372bb6826bd81d3542a419d6',
-      '✓ SHA-1:  2fd4e1c67a2d28fced849ee1bb76e7391b93eb12',
-      '✓ SHA-256: d7a8fbb307d7809469ca9abcb0082e4f8d5651e46d3cdb762d02d0bf37c9e592',
-      '✓ Timestamp Stamped: 2026-10-02T14:15:39+05:30 (IST)'
+    specs: 'NETWORK FORENSICS • RECONNAISSANCE RESEARCH',
+    buttonText: 'ACCESS IP INTEL',
+    toolUrl: '/tools/ip-intelligence',
+  },
+  {
+    id: 'digital-forensics',
+    name: 'EVIDENCE HASH & INTEGRITY',
+    badge: 'FORENSIC STANDARDS',
+    badgeColor: '#FF6B35',
+    icon: '#',
+    desc: 'Cryptographic checksum verification tool for digital evidence integrity. Generates immutable records to maintain strict chain-of-custody.',
+    features: [
+      'Simultaneous MD5, SHA-1, SHA-256, and SHA-512 calculation',
+      'Zero-write read streaming preserving file access timestamps',
+      'Batch processing for seized memory dumps and disk images',
+      'Section 65B Indian Evidence Act verification certificates',
     ],
-    howItWorks: [
-      'Reads files in chunked streams without modifying access timestamps',
-      'Simultaneously calculates standard forensic cryptographic checksums',
-      'Outputs immutable hash records suitable for Section 65B judicial certificates'
-    ],
-    useCases: [
-      'Preserving digital evidence integrity at the crime scene',
-      'Verifying forensic disk image acquisitions before analysis',
-      'Demonstrating strict chain-of-custody in court proceedings'
-    ]
+    specs: 'CRYPTOGRAPHIC INTEGRITY • CHAIN OF CUSTODY',
+    buttonText: 'CALCULATE HASHES',
+    toolUrl: '/tools/digital-forensics',
   },
 ];
 
-const CATEGORIES: Category[] = ['ALL', 'OSINT', 'INVESTIGATION', 'SECURITY', 'FORENSICS', 'UTILITIES'];
-
 export default function ToolsSection() {
-  const [activeCategory, setActiveCategory] = useState<Category>('ALL');
-  const [hoveredTool, setHoveredTool] = useState<string | null>(null);
-  const [selectedTool, setSelectedTool] = useState<ToolItem | null>(null);
-
-  const filtered = TOOLS.filter(
-    (t) => activeCategory === 'ALL' || t.categories.includes(activeCategory)
-  );
-
   return (
-    <section id="tools" className="relative py-24 overflow-hidden" style={{ background: '#080D12' }}>
-      <div className="absolute inset-0 cyber-grid opacity-30" />
-
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Header */}
-        <div className="text-center mb-14">
-          <div className="font-mono text-xs tracking-widest mb-3" style={{ color: '#4A6374' }}>
-            // 04 — ARSENAL & TOOLKIT
+    <section id="tools" className="relative py-24 px-4 sm:px-6 lg:px-8 z-10">
+      <div className="max-w-7xl mx-auto">
+        {/* Section Header */}
+        <div className="text-center mb-16">
+          <div className="font-mono text-xs tracking-[0.25em] text-[#00F5FF]/60 mb-2 uppercase">
+            // 01 — LAW ENFORCEMENT & INVESTIGATION ARSENAL
           </div>
-          <h2 className="font-orbitron font-black text-3xl md:text-4xl" style={{ color: '#FFFFFF' }}>
-            THE CYBER INDIA{' '}
-            <span style={{ color: '#00F5FF', textShadow: '0 0 20px rgba(0,245,255,0.4)' }}>TOOLKIT</span>
+          <h2 className="font-orbitron font-black text-3xl sm:text-5xl text-white tracking-wider mb-4">
+            INTELLIGENCE & <span className="text-[#00F5FF]">FORENSIC TOOLS</span>
           </h2>
-          <p className="mt-4 text-sm max-w-xl mx-auto" style={{ color: '#7FB3C8' }}>
-            Proprietary research, investigation and security utilities. Built for speed, high-accuracy intelligence extraction, and court-admissible forensic standards.
+          <p className="font-sans text-sm sm:text-base text-[#8B949E] max-w-2xl mx-auto leading-relaxed">
+            Proprietary utilities engineered for law enforcement officers, cybercrime investigators, and security researchers. Designed for 100% client-side privacy, lawful analysis, and court admissibility.
           </p>
         </div>
 
-        {/* Category tabs */}
-        <div className="flex flex-wrap gap-2 justify-center mb-10">
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className="px-4 py-1.5 rounded font-mono text-xs tracking-widest transition-all duration-200"
-              style={{
-                background: activeCategory === cat ? 'rgba(0,245,255,0.12)' : 'transparent',
-                border: activeCategory === cat ? '1px solid rgba(0,245,255,0.5)' : '1px solid rgba(0,245,255,0.1)',
-                color: activeCategory === cat ? '#00F5FF' : '#4A6374',
-                boxShadow: activeCategory === cat ? '0 0 15px rgba(0,245,255,0.1)' : 'none',
-              }}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        {/* Tools grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((tool) => (
+        {/* ══════════ TOP ROW: TWO CRITICAL PRIMARY TOOLS (CDR & IPDR) ══════════ */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+          {TOOLS_LIST.filter((t) => t.isPrimary).map((tool) => (
             <div
               key={tool.id}
-              className="glass-card rounded-lg p-6 flex flex-col cursor-pointer"
-              onClick={() => setSelectedTool(tool)}
-              onMouseEnter={() => setHoveredTool(tool.id)}
-              onMouseLeave={() => setHoveredTool(null)}
+              className="hud rounded-xl p-6 sm:p-8 flex flex-col justify-between border-2 transition-all duration-300 group hover:shadow-[0_0_35px_rgba(0,245,255,0.18)]"
               style={{
-                transition: 'all 0.3s ease',
-                transform: hoveredTool === tool.id ? 'translateY(-4px)' : 'none',
-                borderColor: hoveredTool === tool.id ? `${tool.accentColor}40` : 'rgba(0,245,255,0.15)',
-                boxShadow: hoveredTool === tool.id ? `0 15px 40px ${tool.accentColor}08` : 'none',
+                borderColor: tool.id === 'cdr-analyzer' ? 'rgba(0,245,255,0.35)' : 'rgba(255,153,51,0.35)',
+                background: 'rgba(5, 10, 18, 0.88)',
               }}
             >
-              {/* Status badge */}
-              <div className="flex items-center justify-between mb-4">
-                <span
-                  className="px-2 py-0.5 rounded text-xs font-mono"
-                  style={{
-                    background: `${tool.statusColor}15`,
-                    border: `1px solid ${tool.statusColor}30`,
-                    color: tool.statusColor,
-                  }}
-                >
-                  {tool.status}
-                </span>
-                {tool.github && (
-                  <a
-                    href={tool.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="text-xs font-mono transition-colors"
-                    style={{ color: '#4A6374' }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = tool.accentColor)}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = '#4A6374')}
+              <div>
+                {/* Header Badge */}
+                <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
+                  <span
+                    className="font-mono text-[10px] tracking-widest px-3 py-1 rounded font-bold"
+                    style={{
+                      background: `${tool.badgeColor}15`,
+                      color: tool.badgeColor,
+                      border: `1px solid ${tool.badgeColor}40`,
+                    }}
                   >
-                    github ↗
-                  </a>
-                )}
+                    {tool.badge}
+                  </span>
+                  <span className="font-mono text-[9px] text-[#8B949E] tracking-widest uppercase">
+                    AUTHORITY GRADE
+                  </span>
+                </div>
+
+                {/* Title */}
+                <div className="flex items-center gap-3.5 mb-3">
+                  <div
+                    className="w-12 h-12 rounded-lg flex items-center justify-center text-2xl border"
+                    style={{
+                      background: `${tool.badgeColor}10`,
+                      borderColor: `${tool.badgeColor}30`,
+                    }}
+                  >
+                    {tool.icon}
+                  </div>
+                  <div>
+                    <h3 className="font-orbitron font-black text-xl text-white tracking-wider">
+                      {tool.name}
+                    </h3>
+                    <div className="font-mono text-[10px] text-[#00F5FF]/70 tracking-widest mt-0.5">
+                      STANDALONE WEB WORKBENCH
+                    </div>
+                  </div>
+                </div>
+
+                {/* Description */}
+                <p className="font-sans text-sm text-[#8B949E] leading-relaxed mb-6">
+                  {tool.desc}
+                </p>
+
+                {/* Features */}
+                <div className="space-y-2.5 mb-6">
+                  {tool.features.map((f, i) => (
+                    <div key={i} className="flex items-start gap-2.5 text-xs font-mono text-[#F0F6FC]/85">
+                      <span className="text-[#00FF41] font-bold">✓</span>
+                      <span>{f}</span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Privacy Specs */}
+                <div className="font-mono text-[10px] tracking-wider text-[#00F5FF]/60 bg-[#02050A] p-2.5 rounded border border-[rgba(0,245,255,0.12)] mb-6">
+                  ⚙ {tool.specs}
+                </div>
               </div>
 
-              {/* Icon + Name */}
-              <div className="flex items-start gap-3 mb-3">
-                <div
-                  className="text-3xl w-12 h-12 flex items-center justify-center rounded-lg shrink-0"
-                  style={{ background: `${tool.accentColor}10`, border: `1px solid ${tool.accentColor}20` }}
-                >
-                  {tool.icon}
-                </div>
-                <div>
-                  <h3 className="font-orbitron font-bold text-sm" style={{ color: tool.accentColor }}>
-                    {tool.name}
-                  </h3>
-                  <p className="font-mono text-[10px] mt-0.5" style={{ color: '#4A6374' }}>
-                    // {tool.subtitle}
-                  </p>
-                </div>
-              </div>
-
-              {/* Description */}
-              <p className="text-sm leading-relaxed mb-4 flex-1" style={{ color: '#7FB3C8' }}>
-                {tool.desc}
-              </p>
-
-              {/* Features */}
-              <ul className="space-y-1 mb-4">
-                {tool.features.slice(0, 3).map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-xs font-mono" style={{ color: '#4A6374' }}>
-                    <span style={{ color: tool.accentColor }}>✓</span>
-                    <span className="truncate">{f}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Warning */}
-              {tool.warning && (
-                <div
-                  className="text-[11px] font-mono p-2 rounded mb-3 truncate"
-                  style={{
-                    background: 'rgba(255,107,53,0.05)',
-                    border: '1px solid rgba(255,107,53,0.2)',
-                    color: '#FF6B35',
-                  }}
-                >
-                  ⚠ {tool.warning}
-                </div>
-              )}
-
-              {/* CTA */}
-              <button
-                type="button"
-                className="w-full py-2 rounded font-mono text-xs tracking-widest transition-all duration-200 mt-auto"
-                style={{
-                  background: `${tool.accentColor}08`,
-                  border: `1px solid ${tool.accentColor}30`,
-                  color: tool.accentColor,
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = `${tool.accentColor}15`;
-                  e.currentTarget.style.boxShadow = `0 0 15px ${tool.accentColor}20`;
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = `${tool.accentColor}08`;
-                  e.currentTarget.style.boxShadow = 'none';
-                }}
+              {/* Action Button */}
+              <Link
+                href={tool.toolUrl}
+                className={
+                  tool.id === 'cdr-analyzer'
+                    ? 'btn-cyber-primary w-full text-center py-4 text-xs font-bold'
+                    : 'btn-cyber-saffron w-full text-center py-4 text-xs font-bold'
+                }
               >
-                [ VIEW TOOL SPEC ]
-              </button>
+                [ {tool.buttonText} ]
+              </Link>
             </div>
           ))}
         </div>
 
-        {/* Disclaimer */}
-        <div
-          className="mt-10 p-4 rounded text-center text-xs font-mono"
-          style={{
-            border: '1px solid rgba(255,107,53,0.2)',
-            background: 'rgba(255,107,53,0.03)',
-            color: '#7FB3C8',
-          }}
-        >
-          All tools are provided for{' '}
-          <span style={{ color: '#00F5FF' }}>educational, research and authorized defensive-security purposes only.</span>
-          {' '}Unauthorized use is strictly prohibited under Indian IT Act 2000.
-        </div>
-      </div>
-
-      {/* Tool Detail Modal (Blueprint Section 10) */}
-      {selectedTool && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6"
-          style={{ background: 'rgba(5, 7, 10, 0.88)', backdropFilter: 'blur(16px)' }}
-          onClick={() => setSelectedTool(null)}
-        >
-          <div
-            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl p-6 sm:p-8 font-inter"
-            style={{
-              background: 'rgba(8, 13, 18, 0.98)',
-              border: `1px solid ${selectedTool.accentColor}50`,
-              boxShadow: `0 0 50px ${selectedTool.accentColor}20`,
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between pb-4 mb-6 border-b border-[rgba(0,245,255,0.15)]">
-              <div className="flex items-center gap-3">
-                <span className="text-3xl">{selectedTool.icon}</span>
-                <div>
-                  <h3 className="font-orbitron font-bold text-lg text-white">
-                    {selectedTool.name}
-                  </h3>
-                  <div className="font-mono text-xs" style={{ color: selectedTool.accentColor }}>
-                    // {selectedTool.subtitle}
-                  </div>
-                </div>
-              </div>
-              <button
-                onClick={() => setSelectedTool(null)}
-                className="w-8 h-8 rounded flex items-center justify-center font-mono text-sm"
-                style={{
-                  background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(255,255,255,0.2)',
-                  color: '#FFFFFF',
-                }}
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Simulated Live Terminal View */}
-            <div className="mb-6 rounded-lg p-4 font-mono text-xs border border-[rgba(0,245,255,0.15)] bg-[#05070a]">
-              <div className="flex items-center justify-between pb-2 mb-3 border-b border-[rgba(255,255,255,0.05)]">
-                <div className="flex items-center gap-1.5">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#FF6B35]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#FF9933]" />
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#00FF41]" />
-                </div>
-                <span className="text-[10px] text-[#4A6374]">LIVE TOOL RUNTIME STREAM</span>
-              </div>
-              <div className="space-y-1.5">
-                {selectedTool.terminalLogs.map((log, i) => (
-                  <div key={i} style={{ color: log.startsWith('root') ? '#00F5FF' : log.includes('✓') ? '#00FF41' : log.includes('⚠') ? '#FF9933' : '#7FB3C8' }}>
-                    {log}
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Overview & Features */}
-            <div className="space-y-6 text-sm">
+        {/* ══════════ SECONDARY TOOLS ROW ══════════ */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {TOOLS_LIST.filter((t) => !t.isPrimary).map((tool) => (
+            <div
+              key={tool.id}
+              className="glass-card rounded-lg p-6 flex flex-col justify-between hover:border-[rgba(0,245,255,0.4)] transition-all"
+            >
               <div>
-                <h4 className="font-mono text-xs uppercase tracking-widest mb-2" style={{ color: '#4A6374' }}>
-                  [ TOOL OVERVIEW ]
-                </h4>
-                <p className="leading-relaxed" style={{ color: '#E0F7FA' }}>
-                  {selectedTool.desc}
+                <div className="flex items-center justify-between mb-3">
+                  <span
+                    className="font-mono text-[9px] px-2 py-0.5 rounded"
+                    style={{
+                      background: `${tool.badgeColor}15`,
+                      color: tool.badgeColor,
+                      border: `1px solid ${tool.badgeColor}30`,
+                    }}
+                  >
+                    {tool.badge}
+                  </span>
+                  <span className="text-xl">{tool.icon}</span>
+                </div>
+
+                <h3 className="font-orbitron font-bold text-sm text-white mb-2 tracking-wide">
+                  {tool.name}
+                </h3>
+
+                <p className="font-sans text-xs text-[#8B949E] leading-relaxed mb-4">
+                  {tool.desc}
                 </p>
-              </div>
 
-              <div>
-                <h4 className="font-mono text-xs uppercase tracking-widest mb-2.5" style={{ color: '#4A6374' }}>
-                  [ CORE CAPABILITIES & SPECIFICATIONS ]
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {selectedTool.features.map((f, i) => (
-                    <div
-                      key={i}
-                      className="p-2.5 rounded font-mono text-xs flex items-start gap-2"
-                      style={{ background: 'rgba(0,245,255,0.03)', border: '1px solid rgba(0,245,255,0.1)' }}
-                    >
-                      <span style={{ color: selectedTool.accentColor }}>✓</span>
-                      <span style={{ color: '#7FB3C8' }}>{f}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* How it Works */}
-              <div>
-                <h4 className="font-mono text-xs uppercase tracking-widest mb-2.5" style={{ color: '#4A6374' }}>
-                  [ ARCHITECTURE & HOW IT WORKS ]
-                </h4>
-                <div className="space-y-2">
-                  {selectedTool.howItWorks.map((step, i) => (
-                    <div key={i} className="flex items-start gap-3 font-mono text-xs">
-                      <span
-                        className="w-5 h-5 rounded flex items-center justify-center font-bold shrink-0 mt-0.5"
-                        style={{ background: `${selectedTool.accentColor}15`, color: selectedTool.accentColor }}
-                      >
-                        {i + 1}
-                      </span>
-                      <span style={{ color: '#E0F7FA' }}>{step}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Operational Use Cases */}
-              <div>
-                <h4 className="font-mono text-xs uppercase tracking-widest mb-2.5" style={{ color: '#4A6374' }}>
-                  [ PRIMARY LAW ENFORCEMENT & INVESTIGATION USE CASES ]
-                </h4>
-                <ul className="space-y-1.5 font-mono text-xs">
-                  {selectedTool.useCases.map((uc, i) => (
-                    <li key={i} className="flex items-start gap-2 text-[#7FB3C8]">
-                      <span style={{ color: selectedTool.accentColor }}>⚡</span>
-                      <span>{uc}</span>
+                <ul className="space-y-1.5 mb-6 text-[11px] font-mono text-[#8B949E]">
+                  {tool.features.slice(0, 2).map((f, i) => (
+                    <li key={i} className="flex items-start gap-1.5">
+                      <span className="text-[#00F5FF]">›</span>
+                      <span>{f}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Legal disclaimer */}
-              <div
-                className="p-3.5 rounded text-xs font-mono"
-                style={{
-                  background: 'rgba(255,107,53,0.06)',
-                  border: '1px solid rgba(255,107,53,0.25)',
-                  color: '#FF6B35',
-                }}
+              <Link
+                href={tool.toolUrl}
+                className="btn-cyber-secondary w-full text-center py-2.5 text-[11px] tracking-wider"
               >
-                ⚠ <strong>RESPONSIBLE USE MANDATE:</strong> For educational, research and authorized defensive-security purposes only. Live deployments require verified authorization credentials.
-              </div>
+                [ {tool.buttonText} ]
+              </Link>
             </div>
-
-            {/* Bottom Actions */}
-            <div className="mt-8 pt-4 border-t border-[rgba(0,245,255,0.1)] flex flex-wrap items-center justify-between gap-4">
-              <span className="font-mono text-xs" style={{ color: '#4A6374' }}>
-                STATUS: {selectedTool.status}
-              </span>
-              <div className="flex gap-3">
-                {selectedTool.github && (
-                  <a
-                    href={selectedTool.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 rounded font-mono text-xs tracking-wider transition-all"
-                    style={{
-                      border: '1px solid rgba(0,245,255,0.3)',
-                      color: '#00F5FF',
-                    }}
-                  >
-                    GITHUB REPO ↗
-                  </a>
-                )}
-                <a
-                  href="#contact"
-                  onClick={() => setSelectedTool(null)}
-                  className="px-6 py-2 rounded font-orbitron font-bold text-xs tracking-wider transition-all"
-                  style={{
-                    background: `${selectedTool.accentColor}20`,
-                    border: `1px solid ${selectedTool.accentColor}`,
-                    color: selectedTool.accentColor,
-                    boxShadow: `0 0 15px ${selectedTool.accentColor}25`,
-                  }}
-                >
-                  REQUEST ACCESS / DEMO →
-                </a>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
-      )}
+
+        {/* Mandatory Legal & Responsible Use Banner */}
+        <div className="mt-12 p-4 rounded-lg bg-[rgba(255,107,53,0.05)] border border-[rgba(255,107,53,0.25)] text-center font-mono text-xs text-[#8B949E]">
+          ⚖ <strong className="text-[#FF9933]">RESPONSIBLE USE NOTICE:</strong> All analysis utilities operate strictly on lawfully obtained records and public data. Unauthorized access or interception is strictly prohibited under the Indian Information Technology Act, 2000.
+        </div>
+      </div>
     </section>
   );
 }

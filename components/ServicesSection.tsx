@@ -1,134 +1,188 @@
 'use client';
-import { useState } from 'react';
 
-const SERVICES = [
+import Link from 'next/link';
+
+interface ServiceItem {
+  id: string;
+  code: string;
+  title: string;
+  icon: string;
+  color: string;
+  short: string;
+  tags: string[];
+  link: string;
+}
+
+const SERVICES: ServiceItem[] = [
   {
-    id:'01', code:'SVC-CYBERCELL', icon:'🛡️',
-    title:'CYBER CELL SUPPORT',
-    short:'Technical support to Government Cyber Cells and Police — FIR analysis, suspect tracing, and digital evidence collection.',
-    detail:'Complete technical backbone for every government cyber unit. Crime report analysis, suspect digital footprint mapping, social media evidence preservation, and court-ready reports. Exclusive classified operations for Army Cyber Cell.',
-    tags:['FIR Analysis','Evidence Preservation','Court Reports','Army Classified'],
-    color:'#FF9933', verify:'ARMY TECH TEAM VERIFIED', access:'GOVERNMENT / POLICE ONLY',
+    id: '01',
+    code: 'SVC-ANDROID',
+    title: 'ANDROID APP DEVELOPMENT',
+    icon: '📱',
+    color: '#00F5FF',
+    short: 'Custom, defense-grade Android application development with secure architecture, OWASP Mobile Top 10 compliance, and authorized consent-based remote device management.',
+    tags: ['Custom Android App', 'UI/UX Architecture', 'App Security Testing', 'Enterprise MDM'],
+    link: '/services/android-app-development',
   },
   {
-    id:'02', code:'SVC-OSINT', icon:'🔍',
-    title:'OSINT INTELLIGENCE',
-    short:'Track a complete digital identity using phone, email, and social media. Deep investigation across 100+ sources.',
-    detail:'Open source intelligence using phone numbers, emails, usernames, crypto wallets, and IP addresses. Entity relationship maps, breach data analysis, full suspect dossiers. Want to learn? Contact us — Training available.',
-    tags:['Entity Mapping','Breach Analysis','Social Correlation','Training Available'],
-    color:'#00F5FF', verify:'LEARN WITH US', access:'TRAINING · INVESTIGATION',
+    id: '02',
+    code: 'SVC-CDR',
+    title: 'CDR ANALYSIS & RECON',
+    icon: '📊',
+    color: '#FF9933',
+    short: 'Comprehensive Call Detail Record triangulation, movement sequence reconstruction, and cross-suspect calling network correlation for official case diaries.',
+    tags: ['Tower Triangulation', 'Frequency Analysis', 'Common Number Extraction', 'Section 65B Admissible'],
+    link: '/services/cdr-analysis',
   },
   {
-    id:'03', code:'SVC-CYBERCRIME', icon:'⚖️',
-    title:'CYBERCRIME INVESTIGATION',
-    short:'Online fraud, scam, harassment, hacking — complete case investigation. Victim support and legal guidance provided.',
-    detail:'Complete investigation support for cybercrime victims. Fraudster profiling, transaction tracing, digital forensics, and FIR drafting assistance. Want to learn? Join us — hands-on training is available.',
-    tags:['Fraud Tracing','Victim Support','FIR Help','Hands-on Training'],
-    color:'#00FF41', verify:'LEARN + REPORT', access:'PUBLIC · TRAINING',
+    id: '03',
+    code: 'SVC-IPDR',
+    title: 'IPDR SESSION CORRELATION',
+    icon: '🌐',
+    color: '#00FF41',
+    short: 'Internet Protocol Detail Record timeline analysis. Correlates public NAT IP mappings, ports, and ISP timestamps to identify cyber fraud syndicates.',
+    tags: ['NAT Translation Mapping', 'Port Attribution', 'Timeline Reconstruction', 'Telecom Normalization'],
+    link: '/services/ipdr-analysis',
   },
   {
-    id:'04', code:'SVC-SPYWARE', icon:'🕵️',
-    title:'SURVEILLANCE TOOLS',
-    short:'Custom spy tools, surveillance apps, and monitoring software — EXCLUSIVELY for Army and verified Cyber Police units.',
-    detail:'Defense-grade surveillance applications, real-time monitoring tools, and intelligence platforms. This service is available ONLY for India Army Cyber Cell and verified Cyber Police units. Army Tech Team verification is mandatory for every requester.',
-    tags:['Army Exclusive','Police Verified','Custom Built','Classified'],
-    color:'#FF2244', verify:'⚠️ ARMY TECH TEAM VERIFIED ONLY', access:'ARMY · CYBER POLICE ONLY',
+    id: '04',
+    code: 'SVC-OSINT',
+    title: 'OSINT & DIGITAL INTELLIGENCE',
+    icon: '🔍',
+    color: '#00F5FF',
+    short: 'Open-source intelligence investigations across public domain infrastructure, DNS records, public social footprints, and breach data cross-referencing.',
+    tags: ['Domain Intel', 'IP & ASN Recon', 'Username Discovery', 'Entity Graphs'],
+    link: '/services/osint-intelligence',
   },
   {
-    id:'05', code:'SVC-ADMIN', icon:'🖥️',
-    title:'ADMIN / GENERAL HELP',
-    short:'Stuck with any cyber problem? Anyone can reach out — we are here to help, no matter your background.',
-    detail:'Whether you are a common citizen or a government officer — if you have a cyber problem (hack, fraud, account recovery, online harassment), contact us directly. No judgment. Full support.',
-    tags:['Account Recovery','Online Fraud','Harassment Help','Free Guidance'],
-    color:'#AA88FF', verify:'OPEN FOR ALL', access:'EVERYONE WELCOME',
+    id: '05',
+    code: 'SVC-CYBERCELL',
+    title: 'CYBER CELL SUPPORT',
+    icon: '🛡️',
+    color: '#FF6B35',
+    short: 'Technical investigation assistance for state Cyber Cells and law enforcement officers. FIR technical breakdowns, evidence preservation, and Section 65B reports.',
+    tags: ['FIR Technical Review', 'Evidence Preservation', 'Fraud Ring Profiling', 'Case Dossier Prep'],
+    link: '/services/cyber-cell-support',
   },
   {
-    id:'06', code:'SVC-IPFORENSIC', icon:'🌐',
-    title:'IP FORENSICS & STUN',
-    short:'Unmask the real IP of suspects hiding behind VPN. STUN bypass, CDR/IPDR analysis, and network forensics.',
-    detail:'Proprietary STUN-based IP unmasking technique — detect real IPs behind VPN, Tor, or proxy layers. CDR/IPDR telecom intelligence, network path tracing, and full technical evidence for court.',
-    tags:['STUN Bypass','VPN Detection','CDR/IPDR','Network Forensics'],
-    color:'#FFD700', verify:'TECHNICAL EXCELLENCE', access:'LEA · INVESTIGATION',
+    id: '06',
+    code: 'SVC-INDIA',
+    title: 'INDIA CYBER INTELLIGENCE',
+    icon: '🇮🇳',
+    color: '#00FF41',
+    short: 'National cyber awareness, threat intelligence feeds, fraud prevention research, and defensive security education inspired by Indian sovereign defense doctrine.',
+    tags: ['National Threat Intel', 'UPI Fraud Countermeasures', 'Security Education', 'Sovereignty Creed'],
+    link: '/services/india-cyber-intelligence',
   },
 ];
 
 export default function ServicesSection() {
-  const [active, setActive] = useState<string | null>(null);
   return (
-    <section id="services" style={{ padding:'120px 24px', background:'#050A10', position:'relative', zIndex:2 }}>
-      <div style={{ maxWidth:1200, margin:'0 auto' }}>
-        <div style={{ fontFamily:'Share Tech Mono', fontSize:9, letterSpacing:'0.2em', color:'rgba(0,245,255,0.4)', marginBottom:8 }}>{'// 02 — SERVICES & OPERATIONS'}</div>
-        <h2 style={{ fontFamily:'Orbitron,monospace', fontWeight:900, fontSize:'clamp(22px,4vw,40px)', color:'#F0F6FC', marginBottom:12, letterSpacing:'0.05em' }}>
-          OUR <span style={{ color:'#00F5FF' }}>SERVICES</span>
-        </h2>
-        <p style={{ fontFamily:'Share Tech Mono', fontSize:10, letterSpacing:'0.15em', color:'rgba(0,245,255,0.4)', marginBottom:56 }}>
-          CYBER CELL · OSINT · CYBERCRIME INVESTIGATION · SURVEILLANCE TOOLS · GENERAL HELP
-        </p>
-
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(300px,1fr))', gap:3 }}>
-          {SERVICES.map(s => (
-            <div key={s.id}
-              onClick={() => setActive(active === s.id ? null : s.id)}
-              style={{
-                padding:'32px 28px', cursor:'pointer', transition:'all 0.35s',
-                background: active === s.id ? `${s.color}08` : 'rgba(0,5,8,0.7)',
-                border:`1px solid ${active === s.id ? s.color+'50' : 'rgba(0,245,255,0.1)'}`,
-                position:'relative', overflow:'hidden',
-              }}
-              onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = s.color+'35'; }}
-              onMouseLeave={e => { if(active!==s.id)(e.currentTarget as HTMLDivElement).style.borderColor='rgba(0,245,255,0.1)'; }}
-            >
-              <div style={{ position:'absolute', top:0, left:0, right:0, height:2, background:`linear-gradient(90deg,transparent,${s.color},transparent)`, opacity: active===s.id?1:0.3 }} />
-              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:16 }}>
-                <div style={{ fontSize:28 }}>{s.icon}</div>
-                <div style={{ fontFamily:'Orbitron', fontSize:24, fontWeight:900, color:`${s.color}12`, letterSpacing:'-0.02em' }}>{s.id}</div>
-              </div>
-              <div style={{ fontFamily:'Share Tech Mono', fontSize:8, color:`${s.color}60`, letterSpacing:'0.15em', marginBottom:6 }}>[{s.code}]</div>
-              <h3 style={{ fontFamily:'Orbitron', fontWeight:900, fontSize:13, color:s.color, letterSpacing:'0.1em', marginBottom:12 }}>{s.title}</h3>
-              <div style={{ width:32, height:2, background:s.color, marginBottom:14, boxShadow:`0 0 8px ${s.color}` }} />
-              <p style={{ fontFamily:'Space Grotesk,sans-serif', fontSize:13, lineHeight:1.7, color:'rgba(240,246,252,0.55)', marginBottom:16 }}>
-                {active === s.id ? s.detail : s.short}
-              </p>
-              {active === s.id && (
-                <div style={{ display:'flex', flexWrap:'wrap', gap:6, marginBottom:16 }}>
-                  {s.tags.map(t => (
-                    <span key={t} style={{ fontFamily:'Share Tech Mono', fontSize:8, letterSpacing:'0.1em', padding:'4px 10px', color:`${s.color}90`, border:`1px solid ${s.color}25` }}>{t}</span>
-                  ))}
-                </div>
-              )}
-              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginTop:8 }}>
-                <span style={{ fontFamily:'Share Tech Mono', fontSize:8, color:`${s.color}70`, letterSpacing:'0.1em', border:`1px solid ${s.color}20`, padding:'3px 8px' }}>{s.access}</span>
-                <span style={{ fontFamily:'Share Tech Mono', fontSize:8, color:'rgba(0,245,255,0.35)', letterSpacing:'0.08em' }}>
-                  {active === s.id ? '▲ CLOSE' : '▼ MORE'}
-                </span>
-              </div>
-              <div style={{ marginTop:10, fontFamily:'Share Tech Mono', fontSize:8, color:`${s.color}50`, letterSpacing:'0.1em' }}>{s.verify}</div>
-            </div>
-          ))}
+    <section id="services" className="relative py-24 px-4 sm:px-6 lg:px-8 z-10 bg-[#03070E]/80">
+      <div className="max-w-7xl mx-auto">
+        {/* Section Header */}
+        <div className="text-center mb-16">
+          <div className="font-mono text-xs tracking-[0.25em] text-[#00F5FF]/60 mb-2 uppercase">
+            // 02 — SPECIALIZED CAPABILITIES & SERVICES
+          </div>
+          <h2 className="font-orbitron font-black text-3xl sm:text-5xl text-white tracking-wider mb-4">
+            MISSION <span className="text-[#00F5FF]">SERVICES</span>
+          </h2>
+          <p className="font-sans text-sm sm:text-base text-[#8B949E] max-w-2xl mx-auto leading-relaxed">
+            High-precision cybersecurity, mobile engineering, and forensic casework services built on integrity, lawful procedures, and authentic Indian innovation.
+          </p>
         </div>
 
-        {/* CTA Banner — Full English */}
-        <div style={{ marginTop:64, textAlign:'center', border:'1px solid rgba(0,245,255,0.15)', padding:'40px 24px', background:'rgba(0,5,8,0.6)', position:'relative' }}>
-          <div style={{ position:'absolute', top:0, left:0, right:0, height:2, background:'linear-gradient(90deg,transparent,#FF9933,#fff,#138808,transparent)' }} />
-          <div style={{ fontFamily:'Share Tech Mono', fontSize:9, letterSpacing:'0.3em', color:'rgba(255,153,51,0.6)', marginBottom:12 }}>🇮🇳 VERIFIED OPERATIONS ONLY</div>
-          <h3 style={{ fontFamily:'Orbitron', fontWeight:900, fontSize:'clamp(16px,3vw,28px)', color:'#F0F6FC', marginBottom:8, letterSpacing:'0.05em' }}>
-            Want to Learn or Need Help?
-          </h3>
-          <p style={{ fontFamily:'Space Grotesk', fontSize:14, color:'rgba(240,246,252,0.5)', marginBottom:24, maxWidth:560, margin:'0 auto 24px' }}>
-            Contact us to learn Cybercrime Investigation and OSINT. Spy tools are provided exclusively to Army Tech Team verified units.
-          </p>
-          <div style={{ display:'flex', gap:12, justifyContent:'center', flexWrap:'wrap' }}>
-            <button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}
-              style={{ fontFamily:'Share Tech Mono', fontSize:11, letterSpacing:'0.15em', padding:'14px 36px', background:'#FF9933', color:'#000', border:'none', cursor:'pointer', fontWeight:700 }}>
-              [ CONTACT US ]
-            </button>
-            <button
-              onClick={() => document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})}
-              style={{ fontFamily:'Share Tech Mono', fontSize:11, letterSpacing:'0.15em', padding:'14px 36px', background:'transparent', color:'#00FF41', border:'1px solid rgba(0,255,65,0.4)', cursor:'pointer' }}>
-              [ LEARN OSINT ]
-            </button>
+        {/* ══════════ CDR & IPDR ACTION DUAL BANNER ══════════ */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          {/* CDR Tool Banner Card */}
+          <div className="hud rounded-xl p-6 border-l-4 border-l-[#00F5FF] flex flex-col sm:flex-row items-center justify-between gap-6 bg-[#040912]">
+            <div className="flex items-center gap-4">
+              <span className="text-3xl p-3 rounded-lg bg-[#00F5FF]/10 border border-[#00F5FF]/20">📊</span>
+              <div>
+                <h4 className="font-orbitron font-bold text-base text-white">CDR ANALYZER TOOL</h4>
+                <p className="font-mono text-xs text-[#8B949E] mt-0.5">Instant Call Record parsing & tower map</p>
+              </div>
+            </div>
+            <Link href="/tools/cdr-analyzer" className="btn-cyber-primary py-2.5 px-6 text-xs whitespace-nowrap">
+              OPEN CDR TOOL →
+            </Link>
           </div>
+
+          {/* IPDR Tool Banner Card */}
+          <div className="hud rounded-xl p-6 border-l-4 border-l-[#FF9933] flex flex-col sm:flex-row items-center justify-between gap-6 bg-[#040912]">
+            <div className="flex items-center gap-4">
+              <span className="text-3xl p-3 rounded-lg bg-[#FF9933]/10 border border-[#FF9933]/20">🌐</span>
+              <div>
+                <h4 className="font-orbitron font-bold text-base text-white">IPDR ANALYZER TOOL</h4>
+                <p className="font-mono text-xs text-[#8B949E] mt-0.5">High-speed IP Detail Record session analysis</p>
+              </div>
+            </div>
+            <Link href="/tools/ipdr-analyzer" className="btn-cyber-saffron py-2.5 px-6 text-xs whitespace-nowrap">
+              OPEN IPDR TOOL →
+            </Link>
+          </div>
+        </div>
+
+        {/* ══════════ SERVICES GRID ══════════ */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {SERVICES.map((service) => (
+            <div
+              key={service.id}
+              className="hud rounded-xl p-7 flex flex-col justify-between transition-all duration-300 hover:border-[#00F5FF]/50 group"
+              style={{
+                borderColor: `${service.color}25`,
+                background: 'rgba(5, 9, 15, 0.78)',
+              }}
+            >
+              <div>
+                {/* Header */}
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-2xl">{service.icon}</span>
+                  <span className="font-mono text-[9px] text-[#8B949E] tracking-widest uppercase">
+                    [{service.code}]
+                  </span>
+                </div>
+
+                {/* Title */}
+                <h3
+                  className="font-orbitron font-bold text-base mb-3 tracking-wide"
+                  style={{ color: service.color }}
+                >
+                  {service.title}
+                </h3>
+
+                {/* Description */}
+                <p className="font-sans text-xs text-[#8B949E] leading-relaxed mb-6">
+                  {service.short}
+                </p>
+
+                {/* Tags */}
+                <div className="flex flex-wrap gap-1.5 mb-6">
+                  {service.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="font-mono text-[9px] px-2 py-0.5 rounded border border-[rgba(255,255,255,0.08)] bg-[rgba(255,255,255,0.03)] text-[#F0F6FC]/70"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Action Button */}
+              <Link
+                href={service.link}
+                className="btn-cyber-secondary w-full text-center py-2.5 text-xs font-mono tracking-wider mt-auto"
+                style={{
+                  borderColor: `${service.color}40`,
+                  color: service.color,
+                }}
+              >
+                [ VIEW SERVICE SPEC → ]
+              </Link>
+            </div>
+          ))}
         </div>
       </div>
     </section>

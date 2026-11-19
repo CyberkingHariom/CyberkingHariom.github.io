@@ -1,29 +1,68 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'THE CYBER INDIA — Cyber Intelligence Platform',
-  description: 'OSINT • Digital Investigation • IP Forensics • India Army Cyber Cell Technical Support. Founded by Hariom Singh.',
-  keywords: ['cybersecurity','OSINT','digital investigation','cybercrime','India','cyber intelligence','Hariom Singh','Army Cyber Cell'],
-  authors: [{ name: 'Hariom Singh' }],
+  title: "THE CYBER INDIA — India's Cyber Intelligence Platform",
+  description: 'LEARN • INVESTIGATE • PROTECT. Sovereign cyber intelligence, Call Detail Record (CDR) analysis, IPDR session forensics, OSINT reconnaissance, and lawful digital investigation platform. Founded by Hariom Singh.',
+  keywords: [
+    'The Cyber India',
+    'Cyber Intelligence Platform',
+    'CDR Analyzer',
+    'IPDR Analyzer',
+    'OSINT India',
+    'Digital Forensics',
+    'Cybercrime Investigation',
+    'Hariom Singh',
+    'Cyber Cell Support',
+  ],
+  authors: [{ name: 'Hariom Singh', url: 'https://thecyberindia.me' }],
+  creator: 'Hariom Singh',
+  publisher: 'The Cyber India',
+  metadataBase: new URL('https://thecyberindia.me'),
   openGraph: {
-    title: 'THE CYBER INDIA',
-    description: 'Intelligence • Investigation • Security • Technology',
+    title: "THE CYBER INDIA — India's Cyber Intelligence Platform",
+    description: 'Autonomous cyber intelligence, telecom CDR/IPDR forensics, and defense engineering. Founded by Hariom Singh.',
     url: 'https://thecyberindia.me',
     siteName: 'The Cyber India',
+    images: [
+      {
+        url: '/media/cyber_warrior_poster.jpg',
+        width: 1280,
+        height: 720,
+        alt: 'The Cyber India — Anonymous Cyber Warrior',
+      },
+    ],
+    locale: 'en_IN',
+    type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: "THE CYBER INDIA — India's Cyber Intelligence Platform",
+    description: 'LEARN • INVESTIGATE • PROTECT. Telecom forensics, OSINT, and digital investigation.',
+    images: ['/media/cyber_warrior_poster.jpg'],
+    creator: '@thecyberindia',
+  },
+  icons: {
+    icon: '/favicon.ico',
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#020408',
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body suppressHydrationWarning>
-        <div id="cursor-dot" />
-        <div id="cursor-ring" />
+      <body suppressHydrationWarning className="bg-[#020408] text-[#F0F6FC] antialiased">
+        <div id="cursor-dot" aria-hidden="true" />
+        <div id="cursor-ring" aria-hidden="true" />
         {children}
       </body>
     </html>

@@ -1,42 +1,63 @@
 'use client';
-import { useState } from 'react';
-import LoadingScreen from '@/components/LoadingScreen';
-import GlobeBg from '@/components/GlobeBg';
+
+import AtmosphereBg from '@/components/AtmosphereBg';
 import CustomCursor from '@/components/CustomCursor';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
-import AboutSection from '@/components/AboutSection';
-import CapabilitiesSection from '@/components/CapabilitiesSection';
+import ToolsSection from '@/components/ToolsSection';
 import ServicesSection from '@/components/ServicesSection';
+import IndiaSection from '@/components/IndiaSection';
+import CapabilitiesSection from '@/components/CapabilitiesSection';
+import AboutSection from '@/components/AboutSection';
 import ProjectsSection from '@/components/ProjectsSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 import TickerBanner from '@/components/TickerBanner';
 
 export default function Home() {
-  const [loaded, setLoaded] = useState(false);
-
   return (
-    <>
-      {!loaded && <LoadingScreen onDone={() => setLoaded(true)} />}
-      <div style={{
-        opacity: loaded ? 1 : 0,
-        transition: 'opacity 0.8s ease',
-        paddingBottom: 32,
-      }}>
-        <CustomCursor />
-        <GlobeBg />
-        <div className="scanline" />
-        <Navbar />
-        <HeroSection />
-        <AboutSection />
-        <CapabilitiesSection />
-        <ServicesSection />
-        <ProjectsSection />
-        <ContactSection />
-        <Footer />
-        <TickerBanner />
-      </div>
-    </>
+    <main className="relative min-h-screen bg-[#020408] text-[#F0F6FC] selection:bg-[#00F5FF]/30 selection:text-white">
+      {/* Interactive Cyber Cursor */}
+      <CustomCursor />
+
+      {/* Unified AAA Atmospheric Background: Grid + Moving Particles + Smoke Lighting */}
+      <AtmosphereBg />
+
+      {/* Subtle CRT Scanline Texture Overlay */}
+      <div className="scanline" aria-hidden="true" />
+
+      {/* Global Glass Navigation */}
+      <Navbar />
+
+      {/* Full-Screen Cinematic Hero Section with Cyber Warrior Video */}
+      <HeroSection />
+
+      {/* Critical Forensic Arsenal: CDR & IPDR Analysis Tools */}
+      <ToolsSection />
+
+      {/* Mission Services Directory: Android, CDR, IPDR, OSINT, Cyber Cell, India Intel */}
+      <ServicesSection />
+
+      {/* Sovereign Cyber Defense & Armed Forces Inspired Tactical Doctrine */}
+      <IndiaSection />
+
+      {/* Skill Matrix & Operational Capabilities */}
+      <CapabilitiesSection />
+
+      {/* Operator Dossier: Founder Hariom Singh */}
+      <AboutSection />
+
+      {/* Active Builds & Open Source Projects */}
+      <ProjectsSection />
+
+      {/* Secure Channel & Verified Communication Portal */}
+      <ContactSection />
+
+      {/* Platform Footer */}
+      <Footer />
+
+      {/* Live Operational Status Ticker Banner */}
+      <TickerBanner />
+    </main>
   );
 }
