@@ -42,28 +42,28 @@ export default function AtmosphereBg() {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Deep stealth obsidian gradient background
+      // 1. Deep Midnight Navy gradient background
       const bgGrad = ctx.createRadialGradient(
         width * 0.5, height * 0.4, 100,
         width * 0.5, height * 0.5, Math.max(width, height) * 0.85
       );
-      bgGrad.addColorStop(0, '#090E18');
-      bgGrad.addColorStop(0.5, '#05080E');
-      bgGrad.addColorStop(1, '#020306');
+      bgGrad.addColorStop(0, '#0B1728');
+      bgGrad.addColorStop(0.5, '#07111F');
+      bgGrad.addColorStop(1, '#040A14');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
-      // 2. Saffron & Green subtle ambient smoke nebulas
-      const saffronAura = ctx.createRadialGradient(width * 0.15, height * 0.25, 0, width * 0.15, height * 0.25, width * 0.45);
-      saffronAura.addColorStop(0, 'rgba(255, 153, 51, 0.06)');
-      saffronAura.addColorStop(1, 'rgba(255, 153, 51, 0)');
-      ctx.fillStyle = saffronAura;
+      // 2. Electric blue & Saffron ambient glow
+      const electricAura = ctx.createRadialGradient(width * 0.15, height * 0.25, 0, width * 0.15, height * 0.25, width * 0.45);
+      electricAura.addColorStop(0, 'rgba(56, 189, 248, 0.07)');
+      electricAura.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = electricAura;
       ctx.fillRect(0, 0, width, height);
 
-      const greenAura = ctx.createRadialGradient(width * 0.85, height * 0.75, 0, width * 0.85, height * 0.75, width * 0.45);
-      greenAura.addColorStop(0, 'rgba(0, 255, 65, 0.05)');
-      greenAura.addColorStop(1, 'rgba(0, 255, 65, 0)');
-      ctx.fillStyle = greenAura;
+      const saffronAura = ctx.createRadialGradient(width * 0.85, height * 0.75, 0, width * 0.85, height * 0.75, width * 0.45);
+      saffronAura.addColorStop(0, 'rgba(255, 153, 51, 0.05)');
+      saffronAura.addColorStop(1, 'rgba(255, 153, 51, 0)');
+      ctx.fillStyle = saffronAura;
       ctx.fillRect(0, 0, width, height);
 
       // 3. Subtle animated cyber grid with faint lines

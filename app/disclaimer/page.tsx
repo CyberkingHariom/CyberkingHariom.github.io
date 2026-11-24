@@ -1,125 +1,111 @@
+'use client';
+
 import Link from 'next/link';
+import Navbar from '@/components/Navbar';
+import AtmosphereBg from '@/components/AtmosphereBg';
+import Footer from '@/components/Footer';
 
 export default function DisclaimerPage() {
   return (
-    <div className="min-h-screen" style={{ background: '#05070A' }}>
-      <div className="noise" />
+    <div className="min-h-screen bg-[#07111F] text-[#F1F5F9] relative selection:bg-[#38BDF8]/30 selection:text-white">
+      <AtmosphereBg />
+      <Navbar />
 
-      {/* Header */}
-      <nav className="border-b px-6 py-4 flex items-center justify-between"
-        style={{ borderColor: 'rgba(0,245,255,0.1)', background: 'rgba(8,13,18,0.95)' }}>
-        <Link href="/" className="font-orbitron font-black text-sm" style={{ color: '#00F5FF' }}>
-          THE CYBER INDIA 🇮🇳
-        </Link>
-        <Link href="/" className="font-mono text-xs" style={{ color: '#4A6374' }}>
-          ← Back to Home
-        </Link>
-      </nav>
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-24 relative z-10">
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-2 font-mono text-xs text-[#8B9BB0] mb-8" aria-label="Breadcrumb">
+          <Link href="/" className="hover:text-[#38BDF8] transition-colors">HOME</Link>
+          <span>/</span>
+          <span className="text-[#38BDF8] font-semibold">LEGAL & RESPONSIBLE USE</span>
+        </nav>
 
-      <main className="max-w-3xl mx-auto px-6 py-20">
-        <div className="font-mono text-xs mb-4" style={{ color: '#4A6374' }}>
-          // LEGAL — RESPONSIBLE USE
+        <div className="space-y-3 mb-10">
+          <div className="font-mono text-xs text-[#38BDF8] tracking-widest uppercase font-bold">
+            // LEGAL COMPLIANCE & RESPONSIBLE USE MANDATE
+          </div>
+          <h1 className="font-orbitron font-black text-3xl sm:text-5xl text-white tracking-wide">
+            RESPONSIBLE USE & <span className="text-[#38BDF8]">DISCLAIMER</span>
+          </h1>
+          <p className="font-sans text-sm sm:text-base text-[#B8C4D6] leading-relaxed">
+            Statutory disclosure, lawful boundaries, and compliance notices governing tools and intelligence research on THE CYBER INDIA.
+          </p>
         </div>
-        <h1 className="font-orbitron font-black text-3xl mb-8" style={{ color: '#FFFFFF' }}>
-          RESPONSIBLE USE &{' '}
-          <span style={{ color: '#00F5FF' }}>DISCLAIMER</span>
-        </h1>
 
-        <div className="space-y-8 text-sm leading-relaxed" style={{ color: '#7FB3C8' }}>
-          <section>
-            <h2 className="font-orbitron font-bold text-base mb-3" style={{ color: '#FFFFFF' }}>
+        <div className="card-cyber p-8 sm:p-12 bg-[#0B1728]/95 border-[#38BDF8]/20 space-y-8 text-sm leading-[1.8] text-[#B8C4D6]">
+          <section className="space-y-2">
+            <h2 className="font-orbitron font-bold text-base text-white tracking-wide">
               Platform Description
             </h2>
             <p>
-              The Cyber India is an independent personal cybersecurity and technology platform operated by
-              Hariom Singh. This platform is not affiliated with, endorsed by, or connected to any government
-              organization, law enforcement agency, military, or official body.
+              THE CYBER INDIA is an independent cybersecurity and technology initiative founded and operated by Hariom Singh. This platform is not an official government department, nor does it represent official sovereign authority. Casework assistance is provided strictly as independent technical consultancy and specialized forensic data parsing for authorized law enforcement officers and organizations.
             </p>
           </section>
 
-          <section>
-            <h2 className="font-orbitron font-bold text-base mb-3" style={{ color: '#FFFFFF' }}>
-              Tools & Information
+          <section className="space-y-3">
+            <h2 className="font-orbitron font-bold text-base text-white tracking-wide">
+              Authorized Purpose & Scope of Tools
             </h2>
             <p>
-              Tools, research, information, and educational content provided on The Cyber India are made
-              available for:
+              Tools, scripts, research materials, and educational workbenches provided on THE CYBER INDIA are engineered exclusively for:
             </p>
-            <ul className="mt-3 space-y-1 ml-4">
+            <ul className="space-y-2 pl-4 font-sans text-xs sm:text-sm text-[#F1F5F9]">
               {[
-                'Educational and research purposes',
-                'Authorized defensive security purposes',
-                'Law enforcement and authorized investigation (where explicitly stated)',
-                'Cybersecurity awareness and public education',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span style={{ color: '#00FF41' }}>✓</span>
-                  {item}
+                'Authorized law enforcement investigation and case diary technical support',
+                'Ethical defensive cybersecurity research and academic analysis',
+                'Client-side digital evidence preservation and Section 65B hash verification',
+                'Public cybersecurity awareness, fraud prevention, and victim assistance',
+              ].map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <span className="text-[#138808] font-bold">✓</span>
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section>
-            <h2 className="font-orbitron font-bold text-base mb-3" style={{ color: '#FFFFFF' }}>
-              User Responsibility
+          <section className="space-y-2">
+            <h2 className="font-orbitron font-bold text-base text-white tracking-wide">
+              Statutory Compliance & User Responsibility
             </h2>
             <p>
-              Users are solely responsible for complying with all applicable laws, regulations, and obtaining
-              appropriate authorization before using any tools, information, or techniques described on this platform.
-            </p>
-            <p className="mt-3">
-              Unauthorized use of any tools, techniques or information for illegal purposes, unauthorized access,
-              privacy violations, or any harmful activity is strictly prohibited. The platform operator accepts
-              no liability for misuse.
+              Users are solely responsible for ensuring that all data analyzed (including CDR, IPDR, and packet dumps) has been obtained in accordance with relevant procedural laws (including Section 91 CrPC / BNSS, Indian Information Technology Act 2000, and Indian Evidence Act Section 65B / BSA).
             </p>
           </section>
 
-          <section>
-            <h2 className="font-orbitron font-bold text-base mb-3" style={{ color: '#FF6B35' }}>
-              Prohibited Uses
+          <section className="space-y-3">
+            <h2 className="font-orbitron font-bold text-base text-[#FF9933] tracking-wide">
+              Strictly Prohibited Uses
             </h2>
-            <ul className="space-y-1 ml-4">
+            <ul className="space-y-2 pl-4 font-sans text-xs sm:text-sm text-[#F1F5F9]">
               {[
-                'Unauthorized access to systems, networks, or accounts',
-                'Credential theft or phishing',
-                'Malware development or deployment',
-                'Stalking, harassment, or privacy violations',
-                'Any activity prohibited by Indian IT Act 2000 or applicable law',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span style={{ color: '#FF6B35' }}>✕</span>
-                  {item}
+                'Unauthorized access to computer systems, telecom networks, or citizen accounts',
+                'Development, deployment, or concealment of spyware, covert Trojans, or RATs',
+                'Stalking, unauthorized surveillance, or harassment of individuals',
+                'Any violation of the Information Technology Act, 2000 or applicable state laws',
+              ].map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2.5">
+                  <span className="text-[#FF9933] font-bold">✕</span>
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section>
-            <h2 className="font-orbitron font-bold text-base mb-3" style={{ color: '#FFFFFF' }}>
-              Contact
+          <section className="space-y-2 pt-2 border-t border-white/[0.08]">
+            <h2 className="font-orbitron font-bold text-base text-white tracking-wide">
+              Contact for Compliance Inquiries
             </h2>
             <p>
-              For questions about responsible use, tool access authorization, or collaboration inquiries:
+              For legal inquiries, authorized law enforcement verifications, or responsible disclosures:
             </p>
-            <div className="mt-3 font-mono">
-              <p style={{ color: '#00F5FF' }}>hariomsingh2706@gmail.com</p>
+            <div className="font-mono text-sm text-[#38BDF8] pt-1">
+              thecyberindia.official@gmail.com
             </div>
           </section>
-
-          <div
-            className="p-4 rounded-lg"
-            style={{ border: '1px solid rgba(255,153,51,0.2)', background: 'rgba(255,153,51,0.03)' }}
-          >
-            <p className="font-mono text-xs" style={{ color: '#FF9933' }}>
-              The Cyber India — An Independent Cybersecurity & Intelligence Platform
-            </p>
-            <p className="mt-1 text-xs" style={{ color: '#4A6374' }}>
-              Inspired by India's commitment to national and digital security. Not a government or law enforcement entity.
-            </p>
-          </div>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

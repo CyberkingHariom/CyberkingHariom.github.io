@@ -53,6 +53,8 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+import Providers from '@/components/Providers';
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning className="scroll-smooth">
@@ -60,8 +62,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body suppressHydrationWarning className="bg-[#05080E] text-[#F8FAFC] antialiased">
-        {children}
+      <body suppressHydrationWarning className="bg-[#07111F] text-[#F1F5F9] antialiased selection:bg-[#38BDF8]/30 selection:text-white">
+        <Providers>{children}</Providers>
       </body>
     </html>
   );

@@ -1,252 +1,198 @@
 'use client';
 
 import Link from 'next/link';
+import { useSiteConfig } from './siteConfig';
+import {
+  PhoneCall,
+  Globe2,
+  Search,
+  Radio,
+  Hash,
+  ShieldCheck,
+  CheckCircle2,
+  ArrowRight,
+  ExternalLink,
+} from 'lucide-react';
 
-interface ToolCard {
-  id: string;
-  name: string;
-  badge: string;
-  badgeColor: string;
-  icon: string;
-  desc: string;
-  features: string[];
-  specs: string;
-  buttonText: string;
-  toolUrl: string;
-  isPrimary?: boolean;
-}
-
-const TOOLS_LIST: ToolCard[] = [
-  {
-    id: 'cdr-analyzer',
-    name: 'CDR ANALYZER',
-    badge: 'CRITICAL INVESTIGATION TOOL',
-    badgeColor: '#FF9933',
-    icon: '📊',
-    desc: 'High-speed Call Detail Record parsing & tower triangulation engine. Eliminates the 15–30 day telecom format delay to give investigating officers immediate actionable intelligence.',
-    features: [
-      'Multi-telecom CSV & Excel format auto-normalization (Airtel, Jio, Vi, BSNL)',
-      'Tower movement timeline & interactive Leaflet geographical cluster map',
-      'Common number extraction across multi-suspect CDR dumps',
-      'Instant Section 65B compliant Excel and PDF forensic report exports',
-    ],
-    specs: 'CLIENT-SIDE PRIVACY • ZERO SERVER LOGS • 100K+ RECORDS',
-    buttonText: 'OPEN CDR TOOL',
-    toolUrl: '/tools/cdr-analyzer',
-    isPrimary: true,
-  },
-  {
-    id: 'ipdr-analyzer',
-    name: 'IPDR ANALYZER',
-    badge: 'NETWORK FORENSIC ENGINE',
-    badgeColor: '#00FF41',
-    icon: '🌐',
-    desc: 'Internet Protocol Detail Record analysis system. Correlates public/private NAT IP translations, destination ports, and session timestamps to establish suspect device attribution.',
-    features: [
-      'Massive IPDR log file ingestion with high-speed PapaParse processing',
-      'Dynamic session duration & peak activity interactive Chart.js graphs',
-      'ISP, ASN, and port-level protocol classification',
-      'Automated court-ready timeline reconstruction & forensic audit trail',
-    ],
-    specs: 'CLIENT-SIDE EXECUTION • RAW LOG SUPPORT • HIGH-PRECISION TIMELINE',
-    buttonText: 'OPEN IPDR TOOL',
-    toolUrl: '/tools/ipdr-analyzer',
-    isPrimary: true,
-  },
-  {
-    id: 'osint-tools',
-    name: 'OSINT INVESTIGATION SUITE',
-    badge: 'RECONNAISSANCE',
-    badgeColor: '#FF9933',
-    icon: '🔍',
-    desc: 'Automated open-source intelligence gathering across public domain registries, DNS hierarchy, and public records for suspect profiling.',
-    features: [
-      'DNS hierarchy & mail exchange (MX) risk scoring',
-      'WHOIS registrar extraction & historical domain tracking',
-      'Public username discovery across 100+ platforms',
-    ],
-    specs: 'OPEN SOURCE INTELLIGENCE • LAWFUL PUBLIC RECORDS',
-    buttonText: 'ACCESS OSINT SUITE',
-    toolUrl: '/tools/osint-tools',
-  },
-  {
-    id: 'ip-intelligence',
-    name: 'IP INTELLIGENCE & STUN',
-    badge: 'DEFENSE RESEARCH',
-    badgeColor: '#00FF41',
-    icon: '📡',
-    desc: 'STUN protocol analysis and network transport reconnaissance. Identifies reflexive public transport addresses and VPN proxy structures.',
-    features: [
-      'STUN/WebRTC candidate gathering and NAT unmasking research',
-      'ASN routing table and autonomous system mapping',
-      'Tor exit node & proxy header verification',
-    ],
-    specs: 'NETWORK FORENSICS • RECONNAISSANCE RESEARCH',
-    buttonText: 'ACCESS IP INTEL',
-    toolUrl: '/tools/ip-intelligence',
-  },
-  {
-    id: 'digital-forensics',
-    name: 'EVIDENCE HASH & INTEGRITY',
-    badge: 'FORENSIC STANDARDS',
-    badgeColor: '#FFFFFF',
-    icon: '#',
-    desc: 'Cryptographic checksum verification tool for digital evidence integrity. Generates immutable records to maintain strict chain-of-custody.',
-    features: [
-      'Simultaneous MD5, SHA-1, SHA-256, and SHA-512 calculation',
-      'Zero-write read streaming preserving file access timestamps',
-      'Batch processing for seized memory dumps and disk images',
-    ],
-    specs: 'CRYPTOGRAPHIC INTEGRITY • CHAIN OF CUSTODY',
-    buttonText: 'CALCULATE HASHES',
-    toolUrl: '/tools/digital-forensics',
-  },
-];
+const ICON_MAP: Record<string, React.ElementType> = {
+  '📊': PhoneCall,
+  '🌐': Globe2,
+  '🔍': Search,
+  '📡': Radio,
+  '#': Hash,
+};
 
 export default function ToolsSection() {
+  const { config } = useSiteConfig();
+  const tools = config.tools.filter((t) => t.enabled);
+
+  const primaryTools = tools.filter((t) => t.isPrimary);
+  const secondaryTools = tools.filter((t) => !t.isPrimary);
+
   return (
-    <section id="tools" className="relative py-32 px-6 sm:px-8 lg:px-12 z-10">
+    <section id="tools" className="relative py-28 px-4 sm:px-6 lg:px-8 z-10 bg-[#07111F]">
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="text-center mb-20 space-y-4">
-          <div className="font-mono text-xs tracking-[0.3em] text-[#FF9933] uppercase font-bold">
-            // 01 — LAW ENFORCEMENT & INVESTIGATION ARSENAL
+        <div className="text-center mb-16 space-y-3 max-w-3xl mx-auto">
+          <div className="font-mono text-xs tracking-[0.25em] text-[#FF9933] uppercase font-bold">
+            // 03 — LAW ENFORCEMENT & INVESTIGATION ARSENAL
           </div>
           <h2 className="font-orbitron font-black text-3xl sm:text-5xl text-white tracking-wider">
-            INTELLIGENCE & <span className="text-[#FF9933]">FORENSIC TOOLS</span>
+            INTELLIGENCE & <span className="text-[#38BDF8]">FORENSIC TOOLS</span>
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[#94A3B8] max-w-2xl mx-auto leading-relaxed pt-2">
+          <p className="font-sans text-sm sm:text-base text-[#B8C4D6] leading-relaxed pt-1">
             Proprietary utilities engineered for law enforcement officers, cybercrime investigators, and security researchers. Designed for 100% client-side privacy, lawful analysis, and court admissibility.
           </p>
         </div>
 
-        {/* ══════════ TOP ROW: TWO CRITICAL PRIMARY TOOLS (CDR & IPDR) ══════════ */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-16">
-          {TOOLS_LIST.filter((t) => t.isPrimary).map((tool) => (
-            <div
-              key={tool.id}
-              className={`p-8 sm:p-10 flex flex-col justify-between ${
-                tool.id === 'cdr-analyzer' ? 'card-tci-saffron' : 'card-tci-green'
-              }`}
-            >
-              <div className="space-y-6">
-                {/* Header Badge */}
-                <div className="flex items-center justify-between flex-wrap gap-3">
-                  <span
+        {/* ══════════ TOP ROW: TWO CRITICAL PRIMARY ENGINES (CDR & IPDR) ══════════ */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+          {primaryTools.map((tool) => {
+            const IconComp = ICON_MAP[tool.icon] || PhoneCall;
+            const isCdr = tool.id === 'cdr-analyzer';
+
+            return (
+              <div
+                key={tool.id}
+                className={`card-cyber p-8 sm:p-10 flex flex-col justify-between ${
+                  isCdr ? 'hover:border-[#FF9933]/60' : 'hover:border-[#138808]/60'
+                }`}
+              >
+                <div className="space-y-6">
+                  {/* Header Badge */}
+                  <div className="flex items-center justify-between flex-wrap gap-2">
+                    <span
+                      className={
+                        isCdr
+                          ? 'badge-pill-saffron font-bold text-[10px]'
+                          : 'badge-pill-green font-bold text-[10px]'
+                      }
+                    >
+                      {tool.badge}
+                    </span>
+                    <span className="font-mono text-[10px] text-[#8B9BB0] tracking-widest uppercase bg-[#0B1728] px-2.5 py-1 rounded-md border border-white/[0.06]">
+                      AUTHORITY FORENSIC ENGINE
+                    </span>
+                  </div>
+
+                  {/* Title */}
+                  <div className="flex items-center gap-4 pt-1">
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center border border-white/[0.1] bg-[#0B1728]">
+                      <IconComp
+                        className={`w-7 h-7 ${isCdr ? 'text-[#FF9933]' : 'text-[#4ADE80]'}`}
+                      />
+                    </div>
+                    <div>
+                      <h3 className="font-orbitron font-black text-2xl text-white tracking-wide">
+                        {tool.name}
+                      </h3>
+                      <div className="font-mono text-xs text-[#8B9BB0] tracking-wider mt-0.5">
+                        STANDALONE CLIENT WORKBENCH
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Description */}
+                  <p className="font-sans text-xs sm:text-sm text-[#B8C4D6] leading-[1.8]">
+                    {tool.desc}
+                  </p>
+
+                  {/* Features */}
+                  <div className="space-y-2.5 pt-2">
+                    {tool.features.map((f, i) => (
+                      <div key={i} className="flex items-start gap-2.5 text-xs text-[#F1F5F9] font-sans">
+                        <CheckCircle2
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${
+                            isCdr ? 'text-[#FF9933]' : 'text-[#4ADE80]'
+                          }`}
+                        />
+                        <span className="leading-relaxed">{f}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Privacy Specs */}
+                  <div className="font-mono text-[10px] sm:text-[11px] tracking-wider text-[#B8C4D6] bg-[#07111F] p-3.5 rounded-xl border border-white/[0.08] flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-[#38BDF8] shrink-0" />
+                    <span>{tool.specs}</span>
+                  </div>
+                </div>
+
+                {/* Action Button */}
+                <div className="pt-8">
+                  <Link
+                    href={tool.toolUrl}
                     className={
-                      tool.id === 'cdr-analyzer' ? 'badge-pill-saffron font-bold' : 'badge-pill-green font-bold'
+                      isCdr
+                        ? 'btn-saffron w-full text-center py-3.5 text-xs font-bold'
+                        : 'btn-green w-full text-center py-3.5 text-xs font-bold'
                     }
                   >
-                    {tool.badge}
-                  </span>
-                  <span className="font-mono text-[10px] text-[#94A3B8] tracking-widest uppercase">
-                    AUTHORITY GRADE
-                  </span>
-                </div>
-
-                {/* Title */}
-                <div className="flex items-center gap-4 pt-1">
-                  <div
-                    className="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl border border-[rgba(255,255,255,0.15)] bg-[#0C121E]"
-                  >
-                    {tool.icon}
-                  </div>
-                  <div>
-                    <h3 className="font-orbitron font-black text-2xl text-white tracking-wider">
-                      {tool.name}
-                    </h3>
-                    <div className="font-mono text-xs text-[#94A3B8] tracking-widest mt-1">
-                      STANDALONE WEB WORKBENCH
-                    </div>
-                  </div>
-                </div>
-
-                {/* Description */}
-                <p className="font-sans text-sm text-[#CBD5E1] leading-[1.8]">
-                  {tool.desc}
-                </p>
-
-                {/* Features with Generous Spacing */}
-                <div className="space-y-3 pt-2">
-                  {tool.features.map((f, i) => (
-                    <div key={i} className="flex items-start gap-3 text-xs font-mono text-[#F1F5F9]">
-                      <span className="text-[#00FF41] font-bold text-sm">✓</span>
-                      <span className="leading-relaxed">{f}</span>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Privacy Specs */}
-                <div className="font-mono text-[11px] tracking-wider text-[#94A3B8] bg-[#05080E]/90 p-3.5 rounded-xl border border-[rgba(255,255,255,0.08)]">
-                  ⚙ {tool.specs}
+                    [ {tool.buttonText} → ]
+                  </Link>
                 </div>
               </div>
-
-              {/* Action Button */}
-              <div className="pt-8">
-                <Link
-                  href={tool.toolUrl}
-                  className={
-                    tool.id === 'cdr-analyzer'
-                      ? 'btn-tci-saffron w-full text-center py-4 text-xs font-bold'
-                      : 'btn-tci-green w-full text-center py-4 text-xs font-bold'
-                  }
-                >
-                  [ {tool.buttonText} ]
-                </Link>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* ══════════ SECONDARY TOOLS ROW ══════════ */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {TOOLS_LIST.filter((t) => !t.isPrimary).map((tool) => (
-            <div
-              key={tool.id}
-              className="glass-card-luxury p-8 flex flex-col justify-between"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="badge-pill-neutral font-bold text-[10px]">
-                    {tool.badge}
-                  </span>
-                  <span className="text-2xl">{tool.icon}</span>
+        {/* ══════════ SECONDARY TOOLS ROW (OSINT, IP INTEL, DIGITAL FORENSICS) ══════════ */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          {secondaryTools.map((tool) => {
+            const IconComp = ICON_MAP[tool.icon] || Search;
+
+            return (
+              <div
+                key={tool.id}
+                className="card-cyber p-7 sm:p-8 flex flex-col justify-between hover:border-[#38BDF8]/60"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="badge-pill-neutral font-bold text-[10px]">
+                      {tool.badge}
+                    </span>
+                    <div className="w-10 h-10 rounded-xl bg-[#0B1728] border border-white/[0.08] flex items-center justify-center">
+                      <IconComp className="w-5 h-5 text-[#38BDF8]" />
+                    </div>
+                  </div>
+
+                  <h3 className="font-orbitron font-bold text-base text-white tracking-wide pt-1">
+                    {tool.name}
+                  </h3>
+
+                  <p className="font-sans text-xs text-[#B8C4D6] leading-[1.8]">
+                    {tool.desc}
+                  </p>
+
+                  <ul className="space-y-2 pt-2 text-xs font-mono text-[#F1F5F9]/80">
+                    {tool.features.map((f, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-[#38BDF8]">›</span>
+                        <span className="leading-relaxed">{f}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <h3 className="font-orbitron font-bold text-base text-white tracking-wide pt-1">
-                  {tool.name}
-                </h3>
-
-                <p className="font-sans text-xs text-[#94A3B8] leading-[1.7]">
-                  {tool.desc}
-                </p>
-
-                <ul className="space-y-2 pt-2 text-xs font-mono text-[#CBD5E1]">
-                  {tool.features.map((f, i) => (
-                    <li key={i} className="flex items-start gap-2.5">
-                      <span className="text-[#FF9933]">›</span>
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
+                <div className="pt-8">
+                  <Link
+                    href={tool.toolUrl}
+                    className="btn-outline w-full text-center py-3 text-xs tracking-wider font-bold hover:border-[#38BDF8] hover:bg-[#38BDF8]/10 hover:text-white"
+                  >
+                    [ {tool.buttonText} → ]
+                  </Link>
+                </div>
               </div>
-
-              <div className="pt-8">
-                <Link
-                  href={tool.toolUrl}
-                  className="btn-tci-outline w-full text-center py-3 text-xs tracking-wider font-bold"
-                >
-                  [ {tool.buttonText} ]
-                </Link>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Legal & Responsible Notice */}
-        <div className="mt-16 p-6 rounded-2xl bg-[#0C121E]/80 border border-[rgba(255,153,51,0.25)] text-center font-mono text-xs text-[#94A3B8] leading-relaxed max-w-4xl mx-auto">
-          ⚖ <strong className="text-[#FF9933]">RESPONSIBLE USE NOTICE:</strong> All analysis utilities operate strictly on lawfully obtained records and public data. Unauthorized access or interception is strictly prohibited under the Indian Information Technology Act, 2000.
+        <div className="mt-14 p-5 rounded-2xl bg-[#0B1728] border border-[#38BDF8]/20 text-center font-mono text-xs text-[#8B9BB0] leading-relaxed max-w-4xl mx-auto flex items-center justify-center gap-2">
+          <span>⚖</span>
+          <span>
+            <strong className="text-[#38BDF8]">RESPONSIBLE USE NOTICE:</strong> All analysis utilities operate strictly on lawfully obtained records and public data. Unauthorized access or interception is strictly prohibited under the Indian Information Technology Act, 2000.
+          </span>
         </div>
       </div>
     </section>

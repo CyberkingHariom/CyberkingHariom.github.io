@@ -1,28 +1,30 @@
 'use client';
 
 import Link from 'next/link';
+import { ArrowLeft, ExternalLink } from 'lucide-react';
 
 export default function IpdrAnalyzerPage() {
   return (
-    <div className="min-h-screen bg-[#020408] flex flex-col text-[#F0F6FC]">
+    <div className="min-h-screen bg-[#07111F] flex flex-col text-[#F1F5F9]">
       {/* Workbench Cyber Top Bar */}
-      <header className="h-16 bg-[#070B12] border-b border-[rgba(0,255,65,0.25)] px-6 flex items-center justify-between z-20">
-        <div className="flex items-center gap-4">
+      <header className="h-16 bg-[#0B1728] border-b border-[#38BDF8]/25 px-4 sm:px-6 flex items-center justify-between z-20 shadow-md">
+        <div className="flex items-center gap-3 sm:gap-4">
           <Link
             href="/"
-            className="font-mono text-xs text-[#94A3B8] hover:text-[#00FF41] flex items-center gap-1.5 transition-colors font-semibold"
+            className="font-mono text-xs text-[#B8C4D6] hover:text-[#38BDF8] flex items-center gap-1.5 transition-colors font-semibold"
           >
-            <span>←</span>
-            <span>BACK TO PLATFORM</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">BACK TO PLATFORM</span>
+            <span className="sm:hidden">BACK</span>
           </Link>
           <span className="text-white/20">|</span>
-          <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#00FF41] animate-pulse" />
-            <span className="font-orbitron font-bold text-sm tracking-wider text-white">
-              IPDR ANALYSIS TOOL <span className="text-[#00FF41]">v5</span>
+          <div className="flex items-center gap-2">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#138808] animate-pulse" />
+            <span className="font-orbitron font-bold text-xs sm:text-sm tracking-wider text-white">
+              IPDR ANALYSIS ENGINE <span className="text-[#4ADE80]">v5</span>
             </span>
-            <span className="badge-pill-green font-mono text-[9px] ml-2">
-              NAT SESSION FORENSICS
+            <span className="badge-pill-green font-mono text-[9px] hidden md:inline-flex">
+              NAT SESSION ATTRIBUTION
             </span>
           </div>
         </div>
@@ -32,10 +34,10 @@ export default function IpdrAnalyzerPage() {
             href="/tools/ipdr-analyzer.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-tci-green py-2 px-5 text-[11px] rounded-xl flex items-center gap-2"
+            className="btn-green py-1.5 px-4 text-[11px] rounded-xl flex items-center gap-1.5"
           >
-            <span>OPEN FULLSCREEN STANDALONE</span>
-            <span className="text-xs">↗</span>
+            <span>STANDALONE FULLSCREEN</span>
+            <ExternalLink className="w-3 h-3" />
           </a>
         </div>
       </header>
