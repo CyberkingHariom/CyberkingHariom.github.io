@@ -16,7 +16,7 @@ import TickerBanner from '@/components/TickerBanner';
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-[#07111F] text-[#F1F5F9] pb-14 selection:bg-[#38BDF8]/30 selection:text-white">
+    <main className="relative min-h-screen bg-[#04070A] text-[#EDF6FA] pb-14 selection:bg-[#00D4FF]/30 selection:text-white">
       {/* Interactive Cyber Cursor */}
       <CustomCursor />
 

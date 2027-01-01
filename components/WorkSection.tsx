@@ -6,7 +6,7 @@ const WORK_CARDS = [
     title: 'CYBER CRIME INVESTIGATION',
     desc: 'Digital investigation methodologies, evidence organization, online research and analysis for law enforcement support.',
     tags: ['Fake Account Tracing', 'Digital Evidence', 'Court Reports'],
-    color: '#00F5FF',
+    color: '#19C8FF',
     badge: 'LEA ALIGNED',
   },
   {
@@ -14,7 +14,7 @@ const WORK_CARDS = [
     title: 'OSINT RECONNAISSANCE',
     desc: 'Open-source intelligence gathering using phone numbers, emails, social media profiles, and digital identifiers.',
     tags: ['Phone OSINT', 'Email Trace', 'Social Media', 'Breach DB'],
-    color: '#00FF41',
+    color: '#2EE66B',
     badge: '100+ SOURCES',
   },
   {
@@ -22,7 +22,7 @@ const WORK_CARDS = [
     title: 'CYBER INTELLIGENCE',
     desc: 'Threat research, intelligence analysis, suspect profiling using AI-assisted correlation and pattern detection.',
     tags: ['Threat Analysis', 'AI Profiling', 'Pattern Detection'],
-    color: '#FF9933',
+    color: '#FFB020',
     badge: 'AI CORRELATED',
   },
   {
@@ -30,7 +30,7 @@ const WORK_CARDS = [
     title: 'SECURITY RESEARCH',
     desc: 'Authorized security testing, defensive research and cybersecurity experimentation for positive outcomes.',
     tags: ['Defensive Research', 'Vulnerability Analysis', 'IP Forensics'],
-    color: '#FF003C',
+    color: '#FF5147',
     badge: 'DEFENSIVE POSTURE',
   },
   {
@@ -38,7 +38,7 @@ const WORK_CARDS = [
     title: 'CYBER TOOLS ARSENAL',
     desc: 'Research and investigation utilities — CLI tools, GUI applications and Telegram bots for real-time field use.',
     tags: ['Python', 'GUI Tools', 'Telegram Bots', 'CLI'],
-    color: '#00FF41',
+    color: '#2EE66B',
     badge: 'VAJAR SUITE',
   },
   {
@@ -46,7 +46,7 @@ const WORK_CARDS = [
     title: 'CYBER AWARENESS',
     desc: 'Cybersecurity awareness, educational content and responsible digital-security practices via thecyberindia platform.',
     tags: ['YouTube', 'Instagram', 'Community', 'Training'],
-    color: '#FF9933',
+    color: '#FFB020',
     badge: 'PUBLIC SAFETY',
   },
 ];
@@ -69,15 +69,15 @@ export default function WorkSection() {
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-xs tracking-widest text-[#00F5FF] border border-[rgba(0,245,255,0.3)] bg-[rgba(0,245,255,0.06)] mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#00FF41] status-active" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-xs tracking-widest text-[#19C8FF] border border-[rgba(25,200,255,0.3)] bg-[rgba(25,200,255,0.06)] mb-3">
+            <span className="w-2 h-2 rounded-full bg-[#2EE66B] status-active" />
             // 02 — CAPABILITIES & DOMAINS
           </div>
           <h2 className="font-orbitron font-black text-2xl sm:text-4xl md:text-5xl text-white">
             OPERATIONAL{' '}
-            <span className="text-[#00F5FF] text-glow-cyan">CAPABILITIES</span>
+            <span className="text-[#19C8FF] text-glow-cyan">CAPABILITIES</span>
           </h2>
-          <p className="font-rajdhani font-semibold text-sm sm:text-lg text-[#8B949E] mt-3 max-w-2xl mx-auto">
+          <p className="font-rajdhani font-semibold text-sm sm:text-lg text-[#8FA6B5] mt-3 max-w-2xl mx-auto">
             Six mission-critical disciplines engineered to accelerate investigations, dismantle digital criminal footprints, and safeguard Indian cyberspace.
           </p>
         </div>
@@ -95,7 +95,7 @@ export default function WorkSection() {
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.borderColor = 'rgba(0, 245, 255, 0.2)';
+                e.currentTarget.style.borderColor = 'rgba(25, 200, 255, 0.2)';
                 e.currentTarget.style.boxShadow = 'none';
               }}
             >
@@ -121,12 +121,12 @@ export default function WorkSection() {
                 </div>
 
                 {/* Title */}
-                <h3 className="font-orbitron font-bold text-base tracking-wider mb-2 text-white group-hover:text-[#00F5FF] transition-colors">
+                <h3 className="font-orbitron font-bold text-base tracking-wider mb-2 text-white group-hover:text-[#19C8FF] transition-colors">
                   {card.title}
                 </h3>
 
                 {/* Description */}
-                <p className="font-rajdhani text-sm leading-relaxed mb-5 text-[#8B949E]">
+                <p className="font-rajdhani text-sm leading-relaxed mb-5 text-[#8FA6B5]">
                   {card.desc}
                 </p>
               </div>
@@ -136,7 +136,7 @@ export default function WorkSection() {
                 {card.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-0.5 rounded text-[11px] font-mono text-[#E0F7FA] bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)]"
+                    className="px-2 py-0.5 rounded text-[11px] font-mono text-[#D9EDF6] bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.08)]"
                   >
                     {tag}
                   </span>

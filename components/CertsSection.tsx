@@ -6,7 +6,7 @@ const CERTS = [
     name: 'Defronix Certified Cybercrime Investigator',
     issuer: 'Defronix Cyber Security',
     year: '2024',
-    color: '#00F5FF',
+    color: '#19C8FF',
     icon: '🛡️',
   },
   {
@@ -14,7 +14,7 @@ const CERTS = [
     name: 'Cyber Justice & Security Practices',
     issuer: 'Defronix Cyber Security',
     year: '2024',
-    color: '#00FF41',
+    color: '#2EE66B',
     icon: '⚖️',
   },
   {
@@ -22,7 +22,7 @@ const CERTS = [
     name: 'Cybercrime Investigation Internship',
     issuer: 'Defronix Cyber Security',
     year: 'Oct – Nov 2024',
-    color: '#FF9933',
+    color: '#FFB020',
     icon: '🔍',
   },
   {
@@ -30,7 +30,7 @@ const CERTS = [
     name: 'Course on Computer Concepts',
     issuer: 'NIELIT (National Institute)',
     year: '2023',
-    color: '#00F5FF',
+    color: '#19C8FF',
     icon: '💻',
   },
   {
@@ -38,7 +38,7 @@ const CERTS = [
     name: 'Python Programming Certification',
     issuer: 'OM Astral Foundation',
     year: '2023',
-    color: '#00FF41',
+    color: '#2EE66B',
     icon: '🐍',
   },
 ];
@@ -51,12 +51,12 @@ export default function CertsSection() {
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="text-center mb-14">
-          <div className="font-mono text-xs tracking-widest mb-3" style={{ color: '#4A6374' }}>
+          <div className="font-mono text-xs tracking-widest mb-3" style={{ color: '#718694' }}>
             // 05 — CREDENTIALS
           </div>
           <h2 className="font-orbitron font-black text-3xl md:text-4xl" style={{ color: '#FFFFFF' }}>
             CERTIFICATIONS &{' '}
-            <span style={{ color: '#FF9933', textShadow: '0 0 20px rgba(255,153,51,0.4)' }}>TRAINING</span>
+            <span style={{ color: '#FFB020', textShadow: '0 0 20px rgba(255,176,32,0.4)' }}>TRAINING</span>
           </h2>
         </div>
 
@@ -73,7 +73,7 @@ export default function CertsSection() {
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.borderColor = 'rgba(0,245,255,0.15)';
+                e.currentTarget.style.borderColor = 'rgba(25,200,255,0.15)';
               }}
             >
               {/* Index */}
@@ -99,7 +99,7 @@ export default function CertsSection() {
                     <h3 className="font-orbitron font-bold text-sm" style={{ color: '#FFFFFF' }}>
                       {cert.name}
                     </h3>
-                    <p className="font-mono text-xs mt-1" style={{ color: '#4A6374' }}>
+                    <p className="font-mono text-xs mt-1" style={{ color: '#718694' }}>
                       {cert.issuer}
                     </p>
                   </div>

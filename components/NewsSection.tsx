@@ -12,7 +12,7 @@ const NEWS = [
     summary: 'Cybercrime units across Indian states report significant increases in online fraud, phishing, and social engineering attacks targeting citizens.',
     source: 'CERT-In Report',
     date: '2025-09-15',
-    color: '#FF6B35',
+    color: '#FF8A3D',
     link: '#',
   },
   {
@@ -22,7 +22,7 @@ const NEWS = [
     summary: 'Open-source intelligence gathering continues to be a critical tool for law enforcement agencies in digital investigations worldwide.',
     source: 'Bellingcat',
     date: '2025-09-10',
-    color: '#00F5FF',
+    color: '#19C8FF',
     link: '#',
   },
   {
@@ -32,7 +32,7 @@ const NEWS = [
     summary: 'Security researchers detect growing use of AI-assisted tools in cybercrime, prompting calls for better defensive AI countermeasures.',
     source: 'Security Week',
     date: '2025-09-05',
-    color: '#00FF41',
+    color: '#2EE66B',
     link: '#',
   },
   {
@@ -42,7 +42,7 @@ const NEWS = [
     summary: 'Multiple state cyber cells in India are upgrading their digital forensics labs and investigator training programs for 2025-26.',
     source: 'The Hindu',
     date: '2025-08-28',
-    color: '#FF9933',
+    color: '#FFB020',
     link: '#',
   },
   {
@@ -52,7 +52,7 @@ const NEWS = [
     summary: 'Personal data of millions of users reported exposed. Cybersecurity experts urge immediate password changes and breach monitoring.',
     source: 'Hindustan Times',
     date: '2025-08-20',
-    color: '#FF6B35',
+    color: '#FF8A3D',
     link: '#',
   },
   {
@@ -62,7 +62,7 @@ const NEWS = [
     summary: 'International operation disrupts multiple cybercrime rings operating across South and Southeast Asia, making dozens of arrests.',
     source: 'Interpol News',
     date: '2025-08-12',
-    color: '#00F5FF',
+    color: '#19C8FF',
     link: '#',
   },
 ];
@@ -89,16 +89,16 @@ export default function NewsSection() {
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="text-center mb-14">
-          <div className="font-mono text-xs tracking-widest mb-3" style={{ color: '#4A6374' }}>
+          <div className="font-mono text-xs tracking-widest mb-3" style={{ color: '#718694' }}>
             // 08 — INTELLIGENCE FEED
           </div>
           <h2 className="font-orbitron font-black text-3xl md:text-4xl" style={{ color: '#FFFFFF' }}>
             CYBER{' '}
-            <span style={{ color: '#00F5FF', textShadow: '0 0 20px rgba(0,245,255,0.4)' }}>
+            <span style={{ color: '#19C8FF', textShadow: '0 0 20px rgba(25,200,255,0.4)' }}>
               INTELLIGENCE FEED
             </span>
           </h2>
-          <p className="mt-4 text-sm max-w-xl mx-auto" style={{ color: '#7FB3C8' }}>
+          <p className="mt-4 text-sm max-w-xl mx-auto" style={{ color: '#7DF3FF' }}>
             Latest cybersecurity news, threat intelligence and digital investigation updates.
           </p>
         </div>
@@ -111,9 +111,9 @@ export default function NewsSection() {
               onClick={() => setActiveCategory(cat)}
               className="px-3 py-1 rounded font-mono text-xs tracking-wider transition-all duration-200"
               style={{
-                background: activeCategory === cat ? 'rgba(0,245,255,0.12)' : 'transparent',
-                border: activeCategory === cat ? '1px solid rgba(0,245,255,0.5)' : '1px solid rgba(0,245,255,0.1)',
-                color: activeCategory === cat ? '#00F5FF' : '#4A6374',
+                background: activeCategory === cat ? 'rgba(25,200,255,0.12)' : 'transparent',
+                border: activeCategory === cat ? '1px solid rgba(25,200,255,0.5)' : '1px solid rgba(25,200,255,0.1)',
+                color: activeCategory === cat ? '#19C8FF' : '#718694',
               }}
             >
               {cat}
@@ -134,7 +134,7 @@ export default function NewsSection() {
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.borderColor = 'rgba(0,245,255,0.15)';
+                e.currentTarget.style.borderColor = 'rgba(25,200,255,0.15)';
               }}
             >
               {/* Category badge */}
@@ -149,7 +149,7 @@ export default function NewsSection() {
                 >
                   {article.category}
                 </span>
-                <span className="font-mono text-xs" style={{ color: '#4A6374' }}>
+                <span className="font-mono text-xs" style={{ color: '#718694' }}>
                   {formatDate(article.date)}
                 </span>
               </div>
@@ -160,15 +160,15 @@ export default function NewsSection() {
               </h3>
 
               {/* Summary */}
-              <p className="text-xs leading-relaxed mb-4" style={{ color: '#7FB3C8' }}>
+              <p className="text-xs leading-relaxed mb-4" style={{ color: '#7DF3FF' }}>
                 {article.summary}
               </p>
 
               {/* Source + Read more */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs" style={{ color: '#4A6374' }}>SOURCE</span>
-                  <span className="font-mono text-xs" style={{ color: '#7FB3C8' }}>{article.source}</span>
+                  <span className="font-mono text-xs" style={{ color: '#718694' }}>SOURCE</span>
+                  <span className="font-mono text-xs" style={{ color: '#7DF3FF' }}>{article.source}</span>
                 </div>
                 <a
                   href={article.link}
@@ -185,7 +185,7 @@ export default function NewsSection() {
         </div>
 
         {/* Note */}
-        <p className="text-center mt-8 text-xs font-mono" style={{ color: '#4A6374' }}>
+        <p className="text-center mt-8 text-xs font-mono" style={{ color: '#718694' }}>
           News articles updated regularly. Add news via Admin Panel.
         </p>
       </div>

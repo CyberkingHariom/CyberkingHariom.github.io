@@ -15,9 +15,9 @@ interface Particle {
 }
 
 const COLORS = [
-  'rgba(0, 245, 255,',   // cyan
-  'rgba(0, 255, 65,',    // green
-  'rgba(255, 153, 51,',  // saffron
+  'rgba(25, 200, 255,',   // cyan
+  'rgba(46, 230, 107,',    // green
+  'rgba(255, 176, 32,',  // saffron
 ];
 
 export default function ParticleField() {
@@ -73,7 +73,7 @@ export default function ParticleField() {
           if (dist < maxDist) {
             const alpha = (1 - dist / maxDist) * 0.15;
             ctx!.beginPath();
-            ctx!.strokeStyle = `rgba(0, 245, 255, ${alpha})`;
+            ctx!.strokeStyle = `rgba(25, 200, 255, ${alpha})`;
             ctx!.lineWidth = 0.5;
             ctx!.moveTo(particles[i].x, particles[i].y);
             ctx!.lineTo(particles[j].x, particles[j].y);

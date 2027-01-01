@@ -31,9 +31,9 @@ export default function AtmosphereBg() {
       vy: (Math.random() - 0.5) * 0.35,
       radius: Math.random() * 1.5 + 0.5,
       color: Math.random() > 0.65 
-        ? '255, 153, 51' // Indian Saffron
+        ? '255, 176, 32' // Indian Saffron
         : Math.random() > 0.35 
-          ? '0, 255, 65'   // Indian Emerald Green
+          ? '46, 230, 107'   // Indian Emerald Green
           : '255, 255, 255' // Pure White
     }));
 
@@ -47,22 +47,22 @@ export default function AtmosphereBg() {
         width * 0.5, height * 0.4, 100,
         width * 0.5, height * 0.5, Math.max(width, height) * 0.85
       );
-      bgGrad.addColorStop(0, '#0B1728');
-      bgGrad.addColorStop(0.5, '#07111F');
-      bgGrad.addColorStop(1, '#040A14');
+      bgGrad.addColorStop(0, '#0A1118');
+      bgGrad.addColorStop(0.5, '#04070A');
+      bgGrad.addColorStop(1, '#020A10');
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, width, height);
 
       // 2. Electric blue & Saffron ambient glow
       const electricAura = ctx.createRadialGradient(width * 0.15, height * 0.25, 0, width * 0.15, height * 0.25, width * 0.45);
-      electricAura.addColorStop(0, 'rgba(56, 189, 248, 0.07)');
-      electricAura.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      electricAura.addColorStop(0, 'rgba(0, 212, 255, 0.07)');
+      electricAura.addColorStop(1, 'rgba(0, 212, 255, 0)');
       ctx.fillStyle = electricAura;
       ctx.fillRect(0, 0, width, height);
 
       const saffronAura = ctx.createRadialGradient(width * 0.85, height * 0.75, 0, width * 0.85, height * 0.75, width * 0.45);
-      saffronAura.addColorStop(0, 'rgba(255, 153, 51, 0.05)');
-      saffronAura.addColorStop(1, 'rgba(255, 153, 51, 0)');
+      saffronAura.addColorStop(0, 'rgba(255, 176, 32, 0.05)');
+      saffronAura.addColorStop(1, 'rgba(255, 176, 32, 0)');
       ctx.fillStyle = saffronAura;
       ctx.fillRect(0, 0, width, height);
 

@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#020408',
+  themeColor: '#010305',
   width: 'device-width',
   initialScale: 1,
 };
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
-      <body suppressHydrationWarning className="bg-[#07111F] text-[#F1F5F9] antialiased selection:bg-[#38BDF8]/30 selection:text-white">
+      <body suppressHydrationWarning className="bg-[#04070A] text-[#EDF6FA] antialiased selection:bg-[#00D4FF]/30 selection:text-white">
         <Providers>{children}</Providers>
       </body>
     </html>

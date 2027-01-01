@@ -75,13 +75,13 @@ export default function HeroSection() {
         <div className="lg:col-span-7 flex flex-col items-start text-left z-20 space-y-6">
           {/* Tactical Verification Badge & Clock */}
           <div className="flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full font-mono text-xs tracking-wider border border-[#38BDF8]/40 bg-[#101D30]/90 text-[#38BDF8] shadow-[0_0_15px_rgba(56,189,248,0.2)]">
-              <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-ping" />
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full font-mono text-xs tracking-wider border border-[#00D4FF]/40 bg-[#0D1822]/90 text-[#00D4FF] shadow-[0_0_15px_rgba(0,212,255,0.2)]">
+              <span className="w-2 h-2 rounded-full bg-[#00D4FF] animate-ping" />
               <span className="font-semibold uppercase">{hero.badge || "INDIA'S CYBER INTELLIGENCE PLATFORM"}</span>
             </div>
 
             {sysTime && (
-              <div className="font-mono text-[11px] tracking-wider text-[#8B9BB0] px-3 py-1 rounded-full bg-[#0B1728] border border-white/[0.08]">
+              <div className="font-mono text-[11px] tracking-wider text-[#8FA6B5] px-3 py-1 rounded-full bg-[#0A1118] border border-white/[0.08]">
                 ⏱ {sysTime}
               </div>
             )}
@@ -89,7 +89,7 @@ export default function HeroSection() {
 
           {/* Top Brand Artwork & Title Lockup */}
           <div className="flex items-center gap-4 pt-1">
-            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-[#38BDF8]/50 shadow-[0_0_25px_rgba(56,189,248,0.35)] shrink-0 bg-[#0B1728]">
+            <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border-2 border-[#00D4FF]/50 shadow-[0_0_25px_rgba(0,212,255,0.35)] shrink-0 bg-[#0A1118]">
               <img
                 src={config.settings.logoUrl || '/profile.jpg'}
                 alt="THE CYBER INDIA Official Brand"
@@ -99,16 +99,16 @@ export default function HeroSection() {
                 }}
               />
               <div className="absolute bottom-0 left-0 right-0 h-1 flex">
-                <span className="w-1/3 bg-[#FF9933]" />
+                <span className="w-1/3 bg-[#FFB020]" />
                 <span className="w-1/3 bg-white" />
-                <span className="w-1/3 bg-[#138808]" />
+                <span className="w-1/3 bg-[#2EE66B]" />
               </div>
             </div>
 
             <div>
               <h1 className="font-orbitron font-black text-3xl sm:text-5xl lg:text-6xl tracking-wide leading-[1.1] text-white">
                 <span>{hero.headingPrefix || 'THE '}</span>
-                <span className="text-[#38BDF8] drop-shadow-[0_0_25px_rgba(56,189,248,0.4)]">
+                <span className="text-[#00D4FF] drop-shadow-[0_0_25px_rgba(0,212,255,0.4)]">
                   {hero.headingHighlight1 || 'CYBER '}
                 </span>
                 <span className="text-white drop-shadow-[0_0_25px_rgba(255,255,255,0.2)]">
@@ -116,7 +116,7 @@ export default function HeroSection() {
                 </span>
                 <span className="text-2xl sm:text-4xl align-middle ml-2">🇮🇳</span>
               </h1>
-              <div className="font-orbitron font-bold text-xs sm:text-sm text-[#FF9933] tracking-[0.2em] uppercase mt-1">
+              <div className="font-orbitron font-bold text-xs sm:text-sm text-[#FFB020] tracking-[0.2em] uppercase mt-1">
                 INDIA&apos;S CYBER INTELLIGENCE PLATFORM
               </div>
             </div>
@@ -124,15 +124,15 @@ export default function HeroSection() {
 
           {/* Tri-Pillar Tagline */}
           <div className="flex items-center gap-4 font-mono text-xs sm:text-sm tracking-[0.25em] font-bold py-0.5">
-            <span className="text-[#FF9933]">LEARN</span>
+            <span className="text-[#FFB020]">LEARN</span>
             <span className="text-white/30">•</span>
             <span className="text-white">INVESTIGATE</span>
             <span className="text-white/30">•</span>
-            <span className="text-[#138808]">PROTECT</span>
+            <span className="text-[#2EE66B]">PROTECT</span>
           </div>
 
           {/* Mission Description with Founder Credit */}
-          <p className="font-sans text-sm sm:text-base text-[#B8C4D6] leading-[1.8] max-w-2xl">
+          <p className="font-sans text-sm sm:text-base text-[#C3D3DC] leading-[1.8] max-w-2xl">
             {hero.description || (
               <>
                 Pioneering autonomous intelligence, CDR/IPDR telecom analytics, digital forensics, and proactive defense engineering to secure Indian cyberspace. Founded by{' '}
@@ -142,10 +142,10 @@ export default function HeroSection() {
           </p>
 
           {/* Live Operations Readout */}
-          <div className="font-mono text-xs sm:text-sm tracking-wider text-[#F1F5F9] bg-[#101D30]/95 border border-[#38BDF8]/30 px-5 py-3.5 rounded-xl w-full max-w-xl flex items-center gap-3 shadow-lg backdrop-blur-md">
-            <span className="text-[#38BDF8] font-bold whitespace-nowrap">{'>'} ACTIVE_OPERATIONS:</span>
-            <span className="text-[#F1F5F9] font-medium overflow-hidden text-ellipsis whitespace-nowrap">{typed}</span>
-            <span className="text-[#38BDF8] animate-pulse">█</span>
+          <div className="font-mono text-xs sm:text-sm tracking-wider text-[#EDF6FA] bg-[#0D1822]/95 border border-[#00D4FF]/30 px-5 py-3.5 rounded-xl w-full max-w-xl flex items-center gap-3 shadow-lg backdrop-blur-md">
+            <span className="text-[#00D4FF] font-bold whitespace-nowrap">{'>'} ACTIVE_OPERATIONS:</span>
+            <span className="text-[#EDF6FA] font-medium overflow-hidden text-ellipsis whitespace-nowrap">{typed}</span>
+            <span className="text-[#00D4FF] animate-pulse">█</span>
           </div>
 
           {/* Two Primary Action Buttons */}
@@ -159,7 +159,7 @@ export default function HeroSection() {
 
             <Link
               href={hero.secondaryCtaLink || '/#tools'}
-              className="btn-outline hover:border-[#38BDF8]"
+              className="btn-outline hover:border-[#00D4FF]"
             >
               [ {hero.secondaryCtaText || 'EXPLORE TOOLS'} ]
             </Link>
@@ -174,11 +174,11 @@ export default function HeroSection() {
               >
                 <div
                   className="font-orbitron font-black text-xl sm:text-2xl"
-                  style={{ color: st.color || '#38BDF8' }}
+                  style={{ color: st.color || '#00D4FF' }}
                 >
                   {st.value}
                 </div>
-                <div className="font-mono text-[9px] sm:text-[10px] text-[#8B9BB0] tracking-widest mt-1 uppercase font-semibold">
+                <div className="font-mono text-[9px] sm:text-[10px] text-[#8FA6B5] tracking-widest mt-1 uppercase font-semibold">
                   {st.label}
                 </div>
               </div>
@@ -213,13 +213,13 @@ export default function HeroSection() {
             )}
 
             {/* Overlay Badges */}
-            <div className="absolute top-4 left-4 font-mono text-[10px] tracking-widest bg-[#07111F]/90 border border-[#38BDF8]/40 text-[#38BDF8] px-3.5 py-1.5 rounded-full backdrop-blur-md shadow-lg flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-ping" />
+            <div className="absolute top-4 left-4 font-mono text-[10px] tracking-widest bg-[#04070A]/90 border border-[#00D4FF]/40 text-[#00D4FF] px-3.5 py-1.5 rounded-full backdrop-blur-md shadow-lg flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-ping" />
               <span>{hero.statusBadge || 'STATUS: VIGILANT'}</span>
             </div>
 
-            <div className="absolute bottom-4 right-4 font-mono text-[10px] tracking-widest bg-[#07111F]/90 border border-white/[0.15] text-[#F1F5F9] px-3.5 py-1.5 rounded-full backdrop-blur-md shadow-lg flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#138808]" />
+            <div className="absolute bottom-4 right-4 font-mono text-[10px] tracking-widest bg-[#04070A]/90 border border-white/[0.15] text-[#EDF6FA] px-3.5 py-1.5 rounded-full backdrop-blur-md shadow-lg flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#2EE66B]" />
               <span className="font-semibold">THE CYBER INDIA</span>
             </div>
           </div>

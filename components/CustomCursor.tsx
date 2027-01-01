@@ -61,9 +61,9 @@ export default function CustomCursor() {
       style={{
         width: 14,
         height: 14,
-        background: 'rgba(255, 153, 51, 0.4)',
-        border: '1.5px solid #FF9933',
-        boxShadow: '0 0 12px rgba(255, 153, 51, 0.6)',
+        background: 'rgba(255, 176, 32, 0.4)',
+        border: '1.5px solid #FFB020',
+        boxShadow: '0 0 12px rgba(255, 176, 32, 0.6)',
         transform: 'translate(-50%, -50%)',
         transition: 'transform 0.15s ease',
       }}

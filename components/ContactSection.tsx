@@ -16,16 +16,16 @@ export default function ContactSection() {
   const contact = config.contact;
 
   return (
-    <section id="contact" className="relative py-28 px-4 sm:px-6 lg:px-8 z-10 bg-[#07111F]">
+    <section id="contact" className="relative py-28 px-4 sm:px-6 lg:px-8 z-10 bg-[#04070A]">
       <div className="max-w-5xl mx-auto text-center space-y-8">
         <div className="space-y-3">
-          <div className="font-mono text-xs tracking-[0.25em] text-[#38BDF8] uppercase font-bold">
+          <div className="font-mono text-xs tracking-[0.25em] text-[#00D4FF] uppercase font-bold">
             // 07 — ESTABLISH SECURE CONTACT
           </div>
           <h2 className="font-orbitron font-black text-3xl sm:text-5xl text-white tracking-wider">
             {contact.heading || 'SECURE CHANNEL'}
           </h2>
-          <p className="font-mono text-xs sm:text-sm text-[#8B9BB0] max-w-2xl mx-auto leading-relaxed pt-1">
+          <p className="font-mono text-xs sm:text-sm text-[#8FA6B5] max-w-2xl mx-auto leading-relaxed pt-1">
             {contact.subtitle || 'FOR LAW ENFORCEMENT CASEWORK • TELECOM ANALYSIS • OSINT INQUIRIES • DEFENSE RESEARCH'}
           </p>
         </div>
@@ -39,7 +39,7 @@ export default function ContactSection() {
             <Mail className="w-4 h-4" />
             <span>[ SEND ENCRYPTED MESSAGE ]</span>
           </a>
-          <div className="font-mono text-xs sm:text-sm text-[#38BDF8] tracking-widest pt-1 font-semibold">
+          <div className="font-mono text-xs sm:text-sm text-[#00D4FF] tracking-widest pt-1 font-semibold">
             {contact.email || 'thecyberindia.official@gmail.com'}
           </div>
         </div>
@@ -57,15 +57,15 @@ export default function ContactSection() {
                 href={s.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="card-cyber p-5 flex flex-col items-center justify-center gap-2 text-decoration-none group hover:border-[#38BDF8]"
+                className="card-cyber p-5 flex flex-col items-center justify-center gap-2 text-decoration-none group hover:border-[#00D4FF]"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#0B1728] border border-white/[0.08] flex items-center justify-center group-hover:border-[#38BDF8] transition-colors">
-                  <IconComp className="w-5 h-5 text-[#38BDF8] group-hover:scale-110 transition-transform" />
+                <div className="w-10 h-10 rounded-xl bg-[#0A1118] border border-white/[0.08] flex items-center justify-center group-hover:border-[#00D4FF] transition-colors">
+                  <IconComp className="w-5 h-5 text-[#00D4FF] group-hover:scale-110 transition-transform" />
                 </div>
-                <div className="font-orbitron text-xs font-bold text-white group-hover:text-[#38BDF8] transition-colors">
+                <div className="font-orbitron text-xs font-bold text-white group-hover:text-[#00D4FF] transition-colors">
                   {s.label}
                 </div>
-                <div className="font-mono text-[10px] text-[#8B9BB0]">
+                <div className="font-mono text-[10px] text-[#8FA6B5]">
                   {s.handle}
                 </div>
               </a>

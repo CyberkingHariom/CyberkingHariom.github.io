@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 
 const BOOT_LINES = [
-  { text: '> INITIALIZING CYBER INTELLIGENCE SYSTEM...', delay: 200, color: '#00F5FF' },
-  { text: '> LOADING OSINT MODULES...', delay: 600, color: '#00FF41' },
-  { text: '> ESTABLISHING SECURE CONNECTION...', delay: 1000, color: '#00F5FF' },
-  { text: '> VERIFYING IDENTITY CREDENTIALS...', delay: 1400, color: '#00FF41' },
-  { text: '> MOUNTING INVESTIGATION DATABASE...', delay: 1800, color: '#00F5FF' },
-  { text: '> ACTIVATING DIGITAL FORENSICS LAYER...', delay: 2200, color: '#00FF41' },
-  { text: '> SYSTEM READY.', delay: 2600, color: '#FF9933' },
+  { text: '> INITIALIZING CYBER INTELLIGENCE SYSTEM...', delay: 200, color: '#19C8FF' },
+  { text: '> LOADING OSINT MODULES...', delay: 600, color: '#2EE66B' },
+  { text: '> ESTABLISHING SECURE CONNECTION...', delay: 1000, color: '#19C8FF' },
+  { text: '> VERIFYING IDENTITY CREDENTIALS...', delay: 1400, color: '#2EE66B' },
+  { text: '> MOUNTING INVESTIGATION DATABASE...', delay: 1800, color: '#19C8FF' },
+  { text: '> ACTIVATING DIGITAL FORENSICS LAYER...', delay: 2200, color: '#2EE66B' },
+  { text: '> SYSTEM READY.', delay: 2600, color: '#FFB020' },
 ];
 
 interface BootSequenceProps {
@@ -71,11 +71,11 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
         <div className="text-center mb-10">
           <div
             className="text-4xl md:text-5xl font-orbitron font-black mb-2"
-            style={{ color: '#00F5FF', textShadow: '0 0 30px rgba(0,245,255,0.6)' }}
+            style={{ color: '#19C8FF', textShadow: '0 0 30px rgba(25,200,255,0.6)' }}
           >
             THE CYBER INDIA
           </div>
-          <div className="text-sm" style={{ color: '#4A6374', letterSpacing: '0.3em' }}>
+          <div className="text-sm" style={{ color: '#718694', letterSpacing: '0.3em' }}>
             🇮🇳 &nbsp;CYBER INTELLIGENCE SYSTEM
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
         {/* Terminal output */}
         <div
           className="rounded border p-4 mb-6 text-sm"
-          style={{ borderColor: 'rgba(0,245,255,0.2)', background: 'rgba(0,245,255,0.02)' }}
+          style={{ borderColor: 'rgba(25,200,255,0.2)', background: 'rgba(25,200,255,0.02)' }}
         >
           {lines.map((line, i) => (
             <div
@@ -95,37 +95,37 @@ export default function BootSequence({ onComplete }: BootSequenceProps) {
             </div>
           ))}
           {lines.length < BOOT_LINES.length && (
-            <span style={{ color: '#4A6374' }}>_</span>
+            <span style={{ color: '#718694' }}>_</span>
           )}
         </div>
 
         {/* Progress bar */}
         <div>
-          <div className="flex justify-between text-xs mb-2" style={{ color: '#4A6374' }}>
+          <div className="flex justify-between text-xs mb-2" style={{ color: '#718694' }}>
             <span>LOADING</span>
             <span>{Math.floor(progress)}%</span>
           </div>
           <div
             className="relative rounded overflow-hidden"
-            style={{ height: '4px', background: 'rgba(0,245,255,0.1)' }}
+            style={{ height: '4px', background: 'rgba(25,200,255,0.1)' }}
           >
             <div
               style={{
                 width: `${progress}%`,
                 height: '100%',
-                background: 'linear-gradient(90deg, #00F5FF, #00FF41)',
-                boxShadow: '0 0 10px #00F5FF',
+                background: 'linear-gradient(90deg, #19C8FF, #2EE66B)',
+                boxShadow: '0 0 10px #19C8FF',
                 transition: 'width 0.1s linear',
               }}
             />
           </div>
-          <div className="mt-2 text-xs" style={{ color: '#4A6374', letterSpacing: '0.15em' }}>
+          <div className="mt-2 text-xs" style={{ color: '#718694', letterSpacing: '0.15em' }}>
             {'█'.repeat(progressBlocks)}{'░'.repeat(30 - progressBlocks)}
           </div>
         </div>
 
         {/* Bottom label */}
-        <div className="text-center mt-8 text-xs" style={{ color: '#4A6374', letterSpacing: '0.2em' }}>
+        <div className="text-center mt-8 text-xs" style={{ color: '#718694', letterSpacing: '0.2em' }}>
           [ CONNECTING... ]
         </div>
       </div>

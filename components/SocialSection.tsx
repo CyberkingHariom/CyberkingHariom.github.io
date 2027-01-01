@@ -19,7 +19,7 @@ const SOCIALS = [
     icon: '▶',
     desc: 'In-depth investigation walkthroughs, tool demos & cyber education',
     followers: '500+',
-    color: '#FF0000',
+    color: '#FF5147',
   },
   {
     name: 'Telegram',
@@ -28,7 +28,7 @@ const SOCIALS = [
     icon: '✈',
     desc: 'Cyber news, alerts and direct messaging channel',
     followers: '—',
-    color: '#0088CC',
+    color: '#00A8FF',
   },
   {
     name: 'GitHub',
@@ -37,7 +37,7 @@ const SOCIALS = [
     icon: '⌥',
     desc: 'Open source tools and cybersecurity projects',
     followers: '—',
-    color: '#00F5FF',
+    color: '#19C8FF',
   },
   {
     name: 'LinkedIn',
@@ -46,7 +46,7 @@ const SOCIALS = [
     icon: '🔗',
     desc: 'Professional profile and career updates',
     followers: '—',
-    color: '#0077B5',
+    color: '#0077FF',
   },
   {
     name: 'X (Twitter)',
@@ -61,22 +61,22 @@ const SOCIALS = [
 
 export default function SocialSection() {
   return (
-    <section className="relative py-24 overflow-hidden" style={{ background: '#080D12' }}>
+    <section className="relative py-24 overflow-hidden" style={{ background: '#04070A' }}>
       <div className="absolute inset-0 cyber-grid opacity-20" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="text-center mb-14">
-          <div className="font-mono text-xs tracking-widest mb-3" style={{ color: '#4A6374' }}>
+          <div className="font-mono text-xs tracking-widest mb-3" style={{ color: '#718694' }}>
             // 09 — SOCIAL PRESENCE
           </div>
           <h2 className="font-orbitron font-black text-3xl md:text-4xl" style={{ color: '#FFFFFF' }}>
             FOLLOW{' '}
-            <span style={{ color: '#FF9933', textShadow: '0 0 20px rgba(255,153,51,0.4)' }}>
+            <span style={{ color: '#FFB020', textShadow: '0 0 20px rgba(255,176,32,0.4)' }}>
               THE CYBER INDIA
             </span>
           </h2>
-          <p className="mt-4 text-sm" style={{ color: '#7FB3C8' }}>
+          <p className="mt-4 text-sm" style={{ color: '#7DF3FF' }}>
             One identity. One digital presence. 🇮🇳
           </p>
         </div>
@@ -98,7 +98,7 @@ export default function SocialSection() {
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = 'none';
-                e.currentTarget.style.borderColor = 'rgba(0,245,255,0.15)';
+                e.currentTarget.style.borderColor = 'rgba(25,200,255,0.15)';
                 e.currentTarget.style.boxShadow = 'none';
               }}
             >
@@ -112,10 +112,10 @@ export default function SocialSection() {
                 <div className="font-orbitron font-bold text-sm mb-0.5" style={{ color: s.color }}>
                   {s.name}
                 </div>
-                <div className="font-mono text-xs mb-2" style={{ color: '#4A6374' }}>
+                <div className="font-mono text-xs mb-2" style={{ color: '#718694' }}>
                   {s.handle}
                 </div>
-                <p className="text-xs leading-relaxed" style={{ color: '#7FB3C8' }}>
+                <p className="text-xs leading-relaxed" style={{ color: '#7DF3FF' }}>
                   {s.desc}
                 </p>
                 {s.followers !== '—' && (

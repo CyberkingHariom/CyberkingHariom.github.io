@@ -54,7 +54,7 @@ export default function GlobeBg() {
           const p = project(lat, lon);
           if (p.z < 0) { first = true; continue; }
           const alpha = (p.z / R) * 0.25;
-          ctx.strokeStyle = `rgba(0,245,255,${alpha})`;
+          ctx.strokeStyle = `rgba(25,200,255,${alpha})`;
           if (first) { ctx.moveTo(p.x, p.y); first = false; }
           else ctx.lineTo(p.x, p.y);
         }
@@ -67,7 +67,7 @@ export default function GlobeBg() {
           const p = project(lat, lon);
           if (p.z < 0) { first = true; continue; }
           const alpha = (p.z / R) * 0.25;
-          ctx.strokeStyle = `rgba(0,245,255,${alpha})`;
+          ctx.strokeStyle = `rgba(25,200,255,${alpha})`;
           if (first) { ctx.moveTo(p.x, p.y); first = false; }
           else ctx.lineTo(p.x, p.y);
         }
@@ -82,8 +82,8 @@ export default function GlobeBg() {
         const isIndia = lat >= 8 && lat <= 36 && lon >= 68 && lon <= 97;
         ctx.beginPath();
         ctx.arc(p.x, p.y, isIndia ? 2.5 : 1.2, 0, Math.PI * 2);
-        ctx.fillStyle = isIndia ? `rgba(255,153,51,${alpha + 0.3})` : `rgba(0,245,255,${alpha})`;
-        if (isIndia) ctx.shadowColor = '#FF9933', ctx.shadowBlur = 8;
+        ctx.fillStyle = isIndia ? `rgba(255,176,32,${alpha + 0.3})` : `rgba(25,200,255,${alpha})`;
+        if (isIndia) ctx.shadowColor = '#FFB020', ctx.shadowBlur = 8;
         else ctx.shadowBlur = 0;
         ctx.fill();
       });
@@ -92,7 +92,7 @@ export default function GlobeBg() {
       const indiaP = project(20.5, 78.9);
       if (indiaP.z > 0) {
         const grd = ctx.createRadialGradient(indiaP.x, indiaP.y, 0, indiaP.x, indiaP.y, 40);
-        grd.addColorStop(0, 'rgba(255,153,51,0.15)');
+        grd.addColorStop(0, 'rgba(255,176,32,0.15)');
         grd.addColorStop(1, 'transparent');
         ctx.fillStyle = grd;
         ctx.beginPath();

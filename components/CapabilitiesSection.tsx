@@ -17,21 +17,21 @@ function SkillBar({
   return (
     <div className="mb-5 last:mb-0">
       <div className="flex justify-between items-center mb-1.5 font-mono text-xs">
-        <span className="text-[#F1F5F9] tracking-wide font-medium">{name}</span>
+        <span className="text-[#EDF6FA] tracking-wide font-medium">{name}</span>
         <span className="font-orbitron font-bold" style={{ color }}>
           {val}%
         </span>
       </div>
-      <div className="h-2 w-full bg-[#07111F] rounded-full overflow-hidden border border-white/[0.08]">
+      <div className="h-2 w-full bg-[#04070A] rounded-full overflow-hidden border border-white/[0.08]">
         <div
           className="h-full rounded-full transition-all duration-1000 ease-out"
           style={{
             width: animate ? `${val}%` : '0%',
-            background: color === '#FF9933'
-              ? 'linear-gradient(90deg, #FF9933 0%, #FFB366 100%)'
-              : color === '#138808' || color === '#00FF41'
-                ? 'linear-gradient(90deg, #138808 0%, #4ADE80 100%)'
-                : 'linear-gradient(90deg, #2563EB 0%, #38BDF8 100%)',
+            background: color === '#FFB020'
+              ? 'linear-gradient(90deg, #FFB020 0%, #FFC766 100%)'
+              : color === '#2EE66B' || color === '#2EE66B'
+                ? 'linear-gradient(90deg, #2EE66B 0%, #2EE66B 100%)'
+                : 'linear-gradient(90deg, #0077FF 0%, #00D4FF 100%)',
             boxShadow: `0 0 10px ${color}40`,
           }}
         />
@@ -59,17 +59,17 @@ export default function CapabilitiesSection() {
   }, []);
 
   return (
-    <section id="capabilities" ref={ref} className="relative py-28 px-4 sm:px-6 lg:px-8 z-10 bg-[#0B1728]/80">
+    <section id="capabilities" ref={ref} className="relative py-28 px-4 sm:px-6 lg:px-8 z-10 bg-[#0A1118]/80">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16 space-y-3 max-w-3xl mx-auto">
-          <div className="font-mono text-xs tracking-[0.25em] text-[#38BDF8] uppercase font-bold">
+          <div className="font-mono text-xs tracking-[0.25em] text-[#00D4FF] uppercase font-bold">
             // 04 — OPERATIONAL PROFICIENCY & CAPABILITIES
           </div>
           <h2 className="font-orbitron font-black text-3xl sm:text-5xl text-white tracking-wider">
-            SKILL & CAPABILITY <span className="text-[#38BDF8]">MATRIX</span>
+            SKILL & CAPABILITY <span className="text-[#00D4FF]">MATRIX</span>
           </h2>
-          <p className="font-sans text-sm sm:text-base text-[#B8C4D6] leading-relaxed pt-1">
+          <p className="font-sans text-sm sm:text-base text-[#C3D3DC] leading-relaxed pt-1">
             Verified technical competencies across cybercrime investigations, open-source intelligence, telecom analytics, and forensic data preservation.
           </p>
         </div>
@@ -79,7 +79,7 @@ export default function CapabilitiesSection() {
           {matrix.map((cat) => (
             <div
               key={cat.id}
-              className="card-cyber p-7 sm:p-9 flex flex-col justify-between hover:border-[#38BDF8]/50"
+              className="card-cyber p-7 sm:p-9 flex flex-col justify-between hover:border-[#00D4FF]/50"
             >
               {/* Category Header */}
               <div>

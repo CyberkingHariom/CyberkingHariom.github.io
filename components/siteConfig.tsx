@@ -143,12 +143,12 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     siteDescription: 'LEARN • INVESTIGATE • PROTECT. Sovereign cyber intelligence, Call Detail Record (CDR) analysis, IPDR session forensics, OSINT reconnaissance, and lawful digital investigation platform. Founded by Hariom Singh.',
     logoUrl: '/profile.jpg',
     founderBranding: 'Hariom Singh',
-    primaryBg: '#07111F',
-    secondaryBg: '#0B1728',
-    cardBg: '#101D30',
-    electricBlue: '#38BDF8',
-    saffron: '#FF9933',
-    green: '#138808',
+    primaryBg: '#04070A',
+    secondaryBg: '#0A1118',
+    cardBg: '#0D1822',
+    electricBlue: '#00D4FF',
+    saffron: '#FFB020',
+    green: '#2EE66B',
   },
   navigation: [
     { id: 'nav-1', label: 'HOME', href: '/', enabled: true },
@@ -204,9 +204,9 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     secondaryCtaText: 'EXPLORE TOOLS',
     secondaryCtaLink: '/#tools',
     stats: [
-      { label: 'CLIENT PRIVACY', value: '100%', color: '#38BDF8' },
-      { label: 'FORENSIC ENGINES', value: '2+', color: '#FF9933' },
-      { label: 'LEGAL & EVIDENCE SUPPORT', value: 'SEC 65B', color: '#138808' },
+      { label: 'CLIENT PRIVACY', value: '100%', color: '#00D4FF' },
+      { label: 'FORENSIC ENGINES', value: '2+', color: '#FFB020' },
+      { label: 'LEGAL & EVIDENCE SUPPORT', value: 'SEC 65B', color: '#2EE66B' },
     ],
     statusBadge: 'STATUS: VIGILANT',
     videoUrl: '/media/cyber_warrior.mp4',
@@ -285,7 +285,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       id: 'cdr-analyzer',
       name: 'CDR ANALYZER',
       badge: 'HIGH-SPEED TELECOM ENGINE',
-      badgeColor: '#FF9933',
+      badgeColor: '#FFB020',
       icon: '📊',
       desc: 'High-speed Call Detail Record parsing & tower triangulation engine. Eliminates telecom format delays to give investigating officers immediate actionable intelligence.',
       features: [
@@ -304,7 +304,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       id: 'ipdr-analyzer',
       name: 'IPDR ANALYZER',
       badge: 'NETWORK FORENSIC ENGINE',
-      badgeColor: '#138808',
+      badgeColor: '#2EE66B',
       icon: '🌐',
       desc: 'Internet Protocol Detail Record analysis system. Correlates public/private NAT IP translations, destination ports, and session timestamps to establish attribution.',
       features: [
@@ -323,7 +323,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       id: 'osint-tools',
       name: 'OSINT INVESTIGATION SUITE',
       badge: 'RECONNAISSANCE SUITE',
-      badgeColor: '#38BDF8',
+      badgeColor: '#00D4FF',
       icon: '🔍',
       desc: 'Public-domain intelligence suite across domain registries, DNS hierarchy, and public records for suspect profiling.',
       features: [
@@ -340,7 +340,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       id: 'ip-intelligence',
       name: 'IP INTELLIGENCE & STUN',
       badge: 'NETWORK RECON',
-      badgeColor: '#2563EB',
+      badgeColor: '#0077FF',
       icon: '📡',
       desc: 'Network transport research and STUN protocol telemetry. Resolves transport layers and evaluates proxy routing structures.',
       features: [
@@ -357,7 +357,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       id: 'digital-forensics',
       name: 'EVIDENCE HASH & INTEGRITY',
       badge: 'FORENSIC STANDARDS',
-      badgeColor: '#F1F5F9',
+      badgeColor: '#EDF6FA',
       icon: '#',
       desc: 'Cryptographic checksum verification tool for digital evidence integrity. Generates Section 65B compliant audit metadata.',
       features: [
@@ -378,7 +378,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       desc: 'AI-powered cybercrime investigation Telegram bot. Performs phone, email, and social OSINT in seconds. Deployed to assist authorized Cyber Cell units across India.',
       tech: ['Python', 'Telegram API', 'OSINT APIs', 'AI/ML'],
       status: 'ACTIVE DEPLOYMENT',
-      statusColor: '#38BDF8',
+      statusColor: '#00D4FF',
       published: true,
     },
     {
@@ -387,7 +387,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       desc: 'Advanced IP investigation GUI using STUN protocol for real IP detection behind VPN/proxy layers. Engineered for cyber forensic units.',
       tech: ['Python', 'STUN Protocol', 'Network APIs', 'GUI'],
       status: 'ACTIVE DEPLOYMENT',
-      statusColor: '#38BDF8',
+      statusColor: '#00D4FF',
       published: true,
     },
     {
@@ -396,7 +396,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       desc: 'Forensic toolkit for telecom Call Detail Records and IPDR logs. Eliminates the 15–30 day telecom delay with instant client-side intelligence.',
       tech: ['JavaScript', 'Leaflet', 'PapaParse', 'SheetJS'],
       status: 'OPEN SOURCE',
-      statusColor: '#FF9933',
+      statusColor: '#FFB020',
       link: 'https://github.com/TheCyberIndia/cdr-and-ipdr',
       published: true,
     },
@@ -406,7 +406,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       desc: 'Sovereign cyber intelligence platform offering web-based forensic workbenches, OSINT recon suites, and community cybersecurity education.',
       tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Web Crypto'],
       status: 'LIVE PLATFORM',
-      statusColor: '#138808',
+      statusColor: '#2EE66B',
       published: true,
     },
   ],
@@ -414,7 +414,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     {
       cat: 'INVESTIGATION & OSINT',
       id: 'intel',
-      accentColor: '#FF9933',
+      accentColor: '#FFB020',
       items: [
         { name: 'OSINT & Reconnaissance', val: 92 },
         { name: 'SOCMINT & Social Profiling', val: 85 },
@@ -427,7 +427,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     {
       cat: 'TECHNICAL FORENSICS',
       id: 'tech',
-      accentColor: '#38BDF8',
+      accentColor: '#00D4FF',
       items: [
         { name: 'Python Automation & Scripting', val: 85 },
         { name: 'Linux & Forensic Toolkits', val: 88 },
@@ -440,7 +440,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     {
       cat: 'ANALYTICAL PLATFORMS',
       id: 'tools',
-      accentColor: '#138808',
+      accentColor: '#2EE66B',
       items: [
         { name: 'CDR & IPDR Analyzers', val: 95 },
         { name: 'Shodan / Censys Recon', val: 88 },
@@ -454,22 +454,17 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   founder: {
     name: 'HARIOM SINGH',
     role: 'LEAD CYBERCRIME INVESTIGATOR & FOUNDER',
-    location: 'Gorakhpur, Uttar Pradesh, India 🇮🇳',
+    location: 'India',
     bio: [
       'An independent cyber intelligence and technology initiative focused on OSINT research, digital investigation, telecom analytics, cybersecurity education and development of privacy-conscious investigation utilities.',
-      'Experienced in digital forensics and law enforcement casework, solving complex telecom format bottlenecks through client-side automation tools.',
-      'Committed to India\'s sovereign digital defense, lawful casework assistance, and high-standard forensic tools.',
+      
     ],
     avatar: '/profile.jpg',
     terminalLines: [
-      { text: '> LOADING OPERATOR DOSSIER...', color: '#8B9BB0' },
-      { text: '> NAME: HARIOM SINGH', color: '#F1F5F9' },
-      { text: '> ROLE: LEAD CYBERCRIME INVESTIGATOR & FOUNDER', color: '#38BDF8' },
-      { text: '> MISSION: SOVEREIGN CYBER DEFENSE & TELECOM FORENSICS', color: '#FF9933' },
-      { text: '> LOCATION: GORAKHPUR, UTTAR PRADESH, INDIA 🇮🇳', color: '#F1F5F9' },
-      { text: '> EDUCATION: BCA — COMPUTER APPLICATIONS', color: '#B8C4D6' },
-      { text: '> LEA CASEWORK: DEFRONIX & POLICE CASE ASSISTANCE', color: '#FF9933' },
-      { text: '> STATUS: 🟢 ACTIVE FOR LAWFUL DEFENSIVE COLLABORATION', color: '#138808' },
+      { text: '> THE CYBER INDIA', color: '#EDF6FA' },
+      { text: '> FOCUS: OSINT • CYBERCRIME INVESTIGATION • AWARENESS', color: '#00D4FF' },
+      { text: '> WORK: PUBLIC-SOURCE RESEARCH & EDUCATION', color: '#FFB020' },
+      { text: '> STATUS: ACTIVE', color: '#2EE66B' },
     ],
   },
   contact: {
@@ -477,10 +472,10 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     subtitle: 'FOR LAW ENFORCEMENT CASEWORK • TELECOM ANALYSIS • OSINT INQUIRIES • DEFENSE RESEARCH',
     email: 'thecyberindia.official@gmail.com',
     socials: [
-      { label: 'YOUTUBE', url: 'https://youtube.com/@thecyberindia', handle: '@thecyberindia', color: '#FF003C' },
-      { label: 'INSTAGRAM', url: 'https://instagram.com/thecyberindia', handle: '@thecyberindia', color: '#FF9933' },
-      { label: 'GITHUB', url: 'https://github.com/TheCyberIndia', handle: 'TheCyberIndia', color: '#38BDF8' },
-      { label: 'LINKEDIN', url: 'https://linkedin.com/in/hariom-singh-', handle: 'Hariom Singh', color: '#2563EB' },
+      { label: 'YOUTUBE', url: 'https://youtube.com/@thecyberindia', handle: '@thecyberindia', color: '#FF5147' },
+      { label: 'INSTAGRAM', url: 'https://instagram.com/thecyberindia', handle: '@thecyberindia', color: '#FFB020' },
+      { label: 'GITHUB', url: 'https://github.com/TheCyberIndia', handle: 'TheCyberIndia', color: '#00D4FF' },
+      { label: 'LINKEDIN', url: 'https://linkedin.com/in/hariom-singh-', handle: 'Hariom Singh', color: '#0077FF' },
     ],
   },
   footer: {

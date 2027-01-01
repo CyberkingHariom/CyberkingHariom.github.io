@@ -20,11 +20,11 @@ export default function MatrixRain() {
     const draw = () => {
       ctx.fillStyle = 'rgba(0, 5, 8, 0.05)';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#00F5FF';
+      ctx.fillStyle = '#19C8FF';
       ctx.font = `${fontSize}px Share Tech Mono`;
       for (let i = 0; i < drops.length; i++) {
         const char = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillStyle = Math.random() > 0.95 ? '#00FF41' : Math.random() > 0.9 ? '#FF003C' : 'rgba(0,245,255,0.7)';
+        ctx.fillStyle = Math.random() > 0.95 ? '#2EE66B' : Math.random() > 0.9 ? '#FF5147' : 'rgba(25,200,255,0.7)';
         ctx.fillText(char, i * fontSize, drops[i] * fontSize);
         if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
         drops[i]++;
